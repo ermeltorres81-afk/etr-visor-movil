@@ -1,7 +1,7 @@
 {
   "name": "ETR Visor de Obra",
   "short_name": "ETR Visor",
-  "description": "Visor de proyectos, presupuesto, análisis de precios y cronograma de ETR APUS PRO.",
+  "description": "Visor de proyectos, presupuesto, análisis de precios, cronogramas y libro de obra de ETR APUS PRO.",
   "start_url": "index.html",
   "scope": ".",
   "display": "standalone",

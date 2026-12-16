@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ETR Visor de Obra</title>
-<meta name="description" content="Visor móvil de ETR APUS PRO: datos generales, presupuesto, análisis de precios y cronograma." />
+<meta name="description" content="Visor móvil de ETR APUS PRO: datos generales, presupuesto, análisis de precios y cronogramas." />
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#2B6E5C" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12211C" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
+<meta name="etr-pagina-version" content="3">
 <link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="libro_obra.css">   <!-- módulo externo (libro de obra): si el archivo no existe, no pasa nada -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,9 +27,9 @@
     --surface:#FFFFFF;
     --surface-2:#EDEAE2;
     --ink:#1C2521;
-    --ink-dim:#5B6B63;
-    --line:#DEDACD;
-    --brand:#2B6E5C;
+    --ink-dim:#3E4E46;
+    --line:#CBC6B6;
+    --brand:#1F6350;
     --brand-ink:#F4FBF7;
     --amber:#D97C2B;
     --amber-ink:#3A2205;
@@ -43,7 +45,7 @@
       --surface:#17281F;
       --surface-2:#1D3126;
       --ink:#EAF2EC;
-      --ink-dim:#9FB8AB;
+      --ink-dim:#BCD2C5;
       --line:#28402F;
       --brand:#59C6A0;
       --brand-ink:#092F23;
@@ -58,7 +60,7 @@
   
   :root[data-theme="dark"]{
     color-scheme: dark;
-    --bg:#12211C; --surface:#17281F; --surface-2:#1D3126; --ink:#EAF2EC; --ink-dim:#9FB8AB;
+    --bg:#12211C; --surface:#17281F; --surface-2:#1D3126; --ink:#EAF2EC; --ink-dim:#BCD2C5;
     --line:#28402F; --brand:#59C6A0; --brand-ink:#092F23; --amber:#F0A15D; --amber-ink:#2C1600;
     --danger:#F0876F; --ok:#59C6A0; --chip-bg:#1F3A2C; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 24px -10px rgba(0,0,0,.55);
   }
@@ -265,17 +267,116 @@
   .error-box button{background:var(--brand); color:var(--brand-ink); border:none; padding:11px 22px; border-radius:12px; font-family:'Manrope'; font-weight:700; font-size:13.5px; cursor:pointer;}
   .empty-hint{font-size:12px; color:var(--ink-dim); text-align:center; padding:30px 20px;}
 
+
+  /* ---- 16-dic (2): aspecto limpio, contraste alto, toques grandes, animaciones suaves ---- */
+  html{font-size:16px;}
+  body{line-height:1.4; -webkit-font-smoothing:antialiased;}
+  .app{zoom:var(--zoom,1);}
+  button, .chip, .tabs button, label[for=fileImport]{min-height:44px;}
+  .btn-mini{min-height:44px; padding:8px 14px;}
+  header.top{padding-bottom:8px; border-bottom:1px solid var(--line);}
+  header.top .back, header.top .ajustes{width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:flex; align-items:center; justify-content:center; flex:none; cursor:pointer; font-family:'Manrope'; font-weight:800; font-size:14px;}
+  header.top h1{font-size:19px;}
+  .tabs{position:sticky; top:0; z-index:3;}
+  .tabs button{font-size:13.5px; letter-spacing:.01em;}
+  .rubro-row{min-height:64px; padding:12px; gap:10px; border-radius:16px; box-shadow:var(--shadow);}
+  .rubro-row .desc{font-size:14.5px;}
+  .rubro-row .meta{font-size:12.5px; color:var(--ink-dim);}
+  .rubro-row .end .total{font-size:16.5px; font-weight:800; color:var(--ink); white-space:nowrap;}
+  .rubro-row .end .etq{font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim); text-align:right;}
+  .rubro-row .jump, .rubro-row .fav{min-width:44px; width:44px; height:44px; border-radius:12px; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; background:var(--chip-bg); color:var(--brand); flex:none; font-size:20px; padding:0;}
+  .rubro-row .fav{background:transparent; color:var(--ink-dim);}
+  .rubro-row .fav.on{color:var(--amber);}
+  .proj-card .total{font-size:18px; font-weight:800;}
+  .empty-hint{font-size:14px; line-height:1.5; padding:34px 22px; color:var(--ink-dim);}
+  .empty-hint b{color:var(--ink);}
+  @keyframes aparecer{from{opacity:0; transform:translateY(5px);}to{opacity:1; transform:none;}}
+  main > *{animation:aparecer .18s ease-out;}
+  .modal-fondo{animation:aparecer .15s ease-out;}
+  @media (prefers-reduced-motion: reduce){ *, *::before, *::after{animation:none !important; transition:none !important; scroll-behavior:auto !important;} }
+  .info-paquete{font-size:12px; color:var(--ink-dim); margin:-4px 2px 12px; line-height:1.45;}
+  .red{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:600; color:var(--ink-dim);}
+  .red::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--ok);}
+  .red.sin::before{background:var(--amber);}
+  .filtros{display:flex; gap:8px; overflow-x:auto; padding:0 2px 10px;}
+  .filtros::-webkit-scrollbar{display:none;}
+  .apu-tiles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:16px;}
+  .apu-tile{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:11px 12px;}
+  .apu-tile .k{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-dim); display:flex; align-items:center; gap:6px;}
+  .apu-tile .k i{width:9px; height:9px; border-radius:50%; display:inline-block;}
+  .apu-tile .v{font-family:'IBM Plex Mono'; font-weight:700; font-size:16px; margin-top:3px; font-variant-numeric:tabular-nums;}
+  .apu-tile .p{font-size:11.5px; color:var(--ink-dim);}
+  .apu-acc{display:flex; gap:8px; margin:0 0 14px; flex-wrap:wrap;}
+  .gantt{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:12px; margin-bottom:14px; overflow-x:auto;}
+  .gantt .fila{display:grid; gap:2px; align-items:center; margin-bottom:8px; position:relative;}
+  .gantt .cab{font-size:10.5px; color:var(--ink-dim); text-align:center; white-space:nowrap;}
+  .gantt .celda{height:26px; border-radius:5px; background:var(--surface-2);}
+  .gantt .celda.on{background:var(--brand);}
+  .gantt .etq{font-size:12.5px; font-weight:700; margin:6px 0 3px;}
+  .gantt .etq small{font-weight:500; color:var(--ink-dim);}
+  .gantt .hoy{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--danger); z-index:2;}
+  .hoy-card{border-radius:16px; padding:13px 14px; margin-bottom:12px; background:var(--chip-bg); border:1px solid var(--brand); font-size:13.5px; line-height:1.45;}
+  .hoy-card b{font-family:'Manrope'; font-weight:800;}
+  .hoy-card .barra{height:10px; border-radius:99px; background:var(--surface); margin-top:8px; overflow:hidden;}
+  .hoy-card .barra i{display:block; height:100%; background:var(--brand);}
+  .ajuste-fila{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0;}
+  .ajuste-fila .opc{display:flex; gap:6px;}
+  .ajuste-fila .opc button{min-width:56px; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:10px; font-family:'Manrope'; font-weight:700; cursor:pointer;}
+  .ajuste-fila .opc button.on{background:var(--brand); color:var(--brand-ink); border-color:var(--brand);}
+
+
+  /* ---- ajustes por las capturas ---- */
+  header.top h1{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:17px; line-height:1.2;}
+  header.top .sub{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;}
+  .tabs{overflow-x:auto; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tabs button{flex:1 0 auto; white-space:nowrap; padding:9px 14px;}
+  .proj-card h3{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; font-size:16px;}
+  .proj-card .row2{flex-wrap:wrap; gap:4px 10px;}
+  .rubro-row-inner{display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 10px; align-items:start;}
+  .rubro-row-inner .mid{grid-column:2;}
+  .rubro-row .pie-r{grid-column:1 / -1; display:flex; align-items:center; gap:6px; border-top:1px solid var(--line); padding-top:6px;}
+  .rubro-row .pie-r .end{margin-right:auto; display:flex; align-items:baseline; gap:8px; max-width:none; text-align:left;}
+  .rubro-row .pie-r .end .etq{text-align:left;}
+  .rubro-row .desc{overflow-wrap:anywhere;}
+  .rubro-row .num{align-self:start; margin-top:2px;}
+
+  [hidden]{display:none !important;}
+
+  /* ---- 16-dic: etiqueta del paquete, historial de cronogramas, avisos y cuadros ---- */
+  .banner{border-radius:14px; padding:11px 13px; margin:0 0 12px; font-size:12.5px; line-height:1.4; border:1px solid var(--line); background:var(--surface);}
+  .banner b{font-family:'Manrope'; font-weight:800;}
+  .banner.vigente{background:var(--chip-bg); border-color:var(--brand); color:var(--ink);}
+  .banner.viejo{background:color-mix(in srgb, var(--danger) 12%, var(--surface)); border-color:var(--danger); color:var(--ink);}
+  .banner.aviso{background:color-mix(in srgb, var(--amber) 16%, var(--surface)); border-color:var(--amber);}
+  .banner button, .btn-mini{margin-top:8px; background:var(--brand); color:var(--brand-ink); border:none; border-radius:9px; padding:7px 12px; font-family:'Manrope'; font-weight:700; font-size:12px; cursor:pointer;}
+  .btn-mini.sec{background:var(--surface); color:var(--ink); border:1px solid var(--line);}
+  .btn-mini.peligro{background:var(--danger); color:#fff;}
+  .chip .star{color:var(--amber); margin-right:3px;}
+  .chip.active .star{color:var(--brand-ink);}
+  .chip small{font-weight:500; opacity:.8;}
+  .proj-card .del{flex:none; width:30px; height:30px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--ink-dim); cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .proj-card .del svg{width:15px; height:15px;}
+  .proj-card .etiqueta{font-size:10.5px; color:var(--ink-dim);}
+  table.crono thead th small{display:block; font-family:'IBM Plex Sans'; font-weight:500; text-transform:none; letter-spacing:0; font-size:9px; opacity:.85;}
+  .modal-fondo{position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:50; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .modal{background:var(--surface); color:var(--ink); border-radius:18px; padding:18px; max-width:420px; width:100%; box-shadow:var(--shadow); max-height:85vh; overflow:auto;}
+  .modal h3{font-family:'Manrope'; font-size:16px; margin:0 0 8px;}
+  .modal .txt{font-size:13px; line-height:1.45; color:var(--ink); white-space:pre-line;}
+  .modal .botones{display:flex; flex-direction:column; gap:8px; margin-top:14px;}
+  .modal .botones button{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:11px; padding:11px; font-family:'Manrope'; font-weight:700; font-size:13px; cursor:pointer;}
+  .modal .botones button.principal{background:var(--brand); color:var(--brand-ink); border-color:var(--brand);}
+  .modal .botones button.peligro{background:var(--danger); color:#fff; border-color:var(--danger);}
+  .vers-row{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 2px; border-bottom:1px solid var(--line); font-size:12.5px;}
+  .vers-row:last-child{border-bottom:none;}
+  .pie-version{font-size:10.5px; color:var(--ink-dim); text-align:center; margin-top:22px;}
+
   [hidden]{display:none !important;}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <div class="badge-demo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
-    Prototipo &middot; datos de ejemplo
-  </div>
-
   <header class="top" id="topbar">
     <button class="back" id="btnBack" hidden aria-label="Volver">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -285,124 +386,35 @@
         <div class="mark"><img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain;"/></div>
         <div>
           <div class="name">ETR Visor</div>
-          <div class="tag">Tus proyectos, en el bolsillo</div>
+          <div class="tag">Sus obras, en el bolsillo</div>
         </div>
       </div>
       <h1 id="pageTitle" hidden></h1>
       <div class="sub" id="pageSub" hidden></div>
     </div>
+    <button class="ajustes" id="btnAjustes" aria-label="Ajustes: tema y tamaño de letra">Aa</button>
   </header>
 
   <main id="main"></main>
 </div>
 
 <script>
-const DATA = {
-  proyectos: [
-    { cod:"PROY-0000000012", nombre:"Regeneración Urbana Calle Bolívar", cliente:"GAD Municipal de Machala", total:284530.17, avance:62,
-      datos:{
-        institucion:"GAD Municipal de Machala",
-        proyecto:"Regeneración urbana de la Calle Bolívar, tramo Av. Las Palmeras — Parque Central",
-        ubicacion:"Machala, El Oro",
-        oferente:"CONSTRUCTORA ANDINA CIA. LTDA.",
-        firma:"Ing. Carlos Andrade Vera",
-        cargo:"REPRESENTANTE LEGAL",
-        ciudad:"Machala",
-        fecha:"02/03/2026",
-        plazo:"180 DIAS",
-        registroProfesional:"SENESCYT-0912345678",
-        nota:"ESTOS PRECIOS NO INCLUYEN IVA.",
-        pctIndirectos:18,
-        pctUtilidad:0,
-      },
-      rubros: [
-        {item:"1", cod:"501-01", desc:"Trazado y replanteo con equipo topográfico", unidad:"m", cant:1250, pu:0.62, crono:[40,60,0,0,0,0],
-          apu:{
-            grupos:[
-              {nombre:"Materiales", subtotal:0.1059, items:[
-                {nm:"Estaca de madera 2x2 cm", unid:"u", cant:0.15, precio:0.35, rend:1, subtotal:0.0525},
-                {nm:"Piola de nylon", unid:"m", cant:0.5, precio:0.05, rend:1, subtotal:0.025},
-                {nm:"Pintura esmalte para marcas", unid:"gl", cant:0.002, precio:14.2, rend:1, subtotal:0.0284},
-              ]},
-              {nombre:"Mano de Obra", subtotal:0.3622, items:[
-                {nm:"Topógrafo 2", unid:"hora", cant:0.02, precio:4.83, rend:1, subtotal:0.0966},
-                {nm:"Cadenero", unid:"hora", cant:0.04, precio:3.35, rend:1, subtotal:0.134},
-                {nm:"Peón", unid:"hora", cant:0.04, precio:3.29, rend:1, subtotal:0.1316},
-              ]},
-              {nombre:"Equipo", subtotal:0.1181, items:[
-                {nm:"Estación total", unid:"hora", cant:0.02, precio:5.0, rend:1, subtotal:0.1},
-                {nm:"Herramienta menor (5% MO)", unid:"%", cant:5, precio:0, rend:1, subtotal:0.0181},
-              ]},
-            ],
-            costoDirecto:0.5862, costoIndirecto:0.1055, precioOferta:0.6917,
-          }},
-        {item:"2", cod:"502-04", desc:"Excavación a máquina sin clasificar", unidad:"m3", cant:980, pu:3.08, crono:[30,50,20,0,0,0]},
-        {item:"3", cod:"503-11", desc:"Desalojo de material sin clasificar DMT=5km", unidad:"m3", cant:980, pu:3.78, crono:[30,50,20,0,0,0]},
-        {item:"4", cod:"504-02", desc:"Sub-base clase II, e=20cm compactada", unidad:"m3", cant:410, pu:17.20, crono:[0,30,50,20,0,0]},
-        {item:"5", cod:"504-06", desc:"Base granular clase I, e=15cm compactada", unidad:"m3", cant:340, pu:20.04, crono:[0,20,40,40,0,0]},
-        {item:"6", cod:"601-14", desc:"Bordillo con cuneta de hormigón simple f'c=210", unidad:"m", cant:820, pu:30.08, crono:[0,0,20,40,40,0]},
-        {item:"7", cod:"602-02", desc:"Adoquín de hormigón e=8cm sobre cama de arena", unidad:"m2", cant:1450, pu:22.65, crono:[0,0,10,30,40,20]},
-        {item:"8", cod:"701-05", desc:"Suministro e instalación de tubería PVC 200mm", unidad:"m", cant:610, pu:14.90, crono:[0,20,50,30,0,0]},
-        {item:"9", cod:"801-01", desc:"Pozo de revisión H.S. f'c=210, prof. 1.5m", unidad:"u", cant:14, pu:186.40, crono:[0,10,30,40,20,0]},
-        {item:"10", cod:"901-03", desc:"Señalización horizontal con pintura de tráfico", unidad:"m2", cant:96, pu:8.75, crono:[0,0,0,0,30,70]},
-      ],
-      cronoPeriodos:["MES 1","MES 2","MES 3","MES 4","MES 5","MES 6"],
-      recursos:{
-        Materiales:[
-          {nm:"Cemento Portland tipo I", unid:"saco", precio:7.5, cantPeriodo:[150,400,650,700,500,270]},
-          {nm:"Adoquín de hormigón e=8cm", unid:"m2", precio:12.8, cantPeriodo:[0,145,435,507,290,73]},
-          {nm:"Tubería PVC 200mm", unid:"m", precio:9.4, cantPeriodo:[0,30,120,270,180,10]},
-          {nm:"Ripio triturado", unid:"m3", precio:18.0, cantPeriodo:[75,150,190,190,110,35]},
-        ],
-        "Mano de Obra":[
-          {nm:"Maestro mayor", unid:"hora", precio:4.5, cantPeriodo:[80,130,160,175,145,110]},
-          {nm:"Albañil", unid:"hora", precio:3.6, cantPeriodo:[60,180,260,260,160,80]},
-          {nm:"Peón", unid:"hora", precio:3.3, cantPeriodo:[100,200,300,320,220,100]},
-          {nm:"Topógrafo 2", unid:"hora", precio:4.83, cantPeriodo:[75,62,50,37,17,7]},
-        ],
-        Equipo:[
-          {nm:"Retroexcavadora", unid:"hora", precio:25, cantPeriodo:[40,60,50,30,14,6]},
-          {nm:"Compactadora vibratoria", unid:"hora", precio:12, cantPeriodo:[10,40,60,50,30,10]},
-          {nm:"Volqueta 8m3", unid:"hora", precio:18, cantPeriodo:[30,50,50,40,20,10]},
-        ],
-      },
-    },
-    { cod:"PROY-0000000009", nombre:"Alcantarillado Sanitario Sector Norte", cliente:"Consorcio Vías del Pacífico", total:96410.55, avance:34,
-      datos:{
-        institucion:"Consorcio Vías del Pacífico",
-        proyecto:"Construcción de alcantarillado sanitario, Sector Norte",
-        ubicacion:"Sector Norte, cantón vecino",
-        oferente:"ETR INGENIERÍA Y CONSTRUCCIONES S.A.",
-        firma:"Ing. Marco Salinas Reyes",
-        cargo:"OFERENTE",
-        ciudad:"Machala",
-        fecha:"15/01/2026",
-        plazo:"90 DIAS",
-        registroProfesional:"",
-        nota:"ESTOS PRECIOS NO INCLUYEN IVA.",
-        pctIndirectos:20,
-        pctUtilidad:0,
-      },
-      rubros: [
-        {item:"1", cod:"101-02", desc:"Limpieza y desbroce manual", unidad:"m2", cant:2200, pu:1.05, crono:[70,30,0,0]},
-        {item:"2", cod:"301-07", desc:"Excavación de zanja a máquina, prof. 1-2m", unidad:"m3", cant:640, pu:4.35, crono:[30,50,20,0]},
-        {item:"3", cod:"701-09", desc:"Tubería PVC alcantarillado 250mm", unidad:"m", cant:480, pu:21.10, crono:[0,30,50,20]},
-        {item:"4", cod:"801-04", desc:"Pozo de revisión H.S., prof. 2.0m", unidad:"u", cant:9, pu:245.80, crono:[0,20,50,30]},
-        {item:"5", cod:"302-01", desc:"Relleno compactado con material de sitio", unidad:"m3", cant:520, pu:6.15, crono:[0,10,40,50]},
-      ],
-      cronoPeriodos:["QUINC. 1","QUINC. 2","QUINC. 3","QUINC. 4"],
-      recursos:{
-        Materiales:[{nm:"Tubería PVC 250mm", unid:"m", precio:14.6, cantPeriodo:[0,144,240,96]}],
-        "Mano de Obra":[{nm:"Peón", unid:"hora", precio:3.3, cantPeriodo:[90,140,140,90]}],
-        Equipo:[{nm:"Retroexcavadora", unid:"hora", precio:25, cantPeriodo:[22,32,26,10]}],
-      },
-    },
-  ]
-};
+// ==========================================================================
+// LÓGICA DEL PAQUETE (16-dic) — sin pantalla, para poder probarla con node (Notas\BancoPaqueteMovil).
+// Qué trae un paquete .etrapu, cuál cronograma vale, cómo se reemplaza una obra y cómo se abren los paquetes VIEJOS.
+// ==========================================================================
+// <LOGICA_PAQUETE>
+const FORMATO_ACTUAL = 2;                 // el formato de paquete que este visor entiende por completo
+const MAX_VERSIONES_ANTERIORES = 3;       // cuántas versiones anteriores de una obra se guardan
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function num(x){ const n = (typeof x === "string" && x.trim() === "") ? NaN : Number(x); return isFinite(n) ? n : 0; }
+function str(x){ return x == null ? "" : String(x); }
+function lista(x){ return Array.isArray(x) ? x : []; }
+function esObjeto(x){ return x !== null && typeof x === "object" && !Array.isArray(x); }
 
 // Formato ecuatoriano: coma para decimales y punto para miles (1.250,50).
-// Se arma a mano (sin toLocaleString) porque algunos celulares Android no traen el idioma es-EC
-// y mostrarían el punto decimal en vez de la coma.
+// Se arma a mano (sin toLocaleString) porque algunos celulares Android no traen el idioma es-EC y mostrarían el punto decimal en vez de la coma.
 function fmtN(n, min, max){
   n = Number(n);
   if(!isFinite(n)) return "—";
@@ -418,70 +430,211 @@ const fmt$ = n => "$\u00a0" + fmtN(n, 2, 2);   // espacio sin corte: el $ nunca 
 const fmtNum = n => fmtN(n, 2, 4);      // cantidades: 2 decimales, hasta 4 si hacen falta (0,002)
 const fmtPct = n => fmtN(n, 2, 2) + "%";
 
-// Todo texto que viene de un archivo importado se "escapa" antes de mostrarlo,
-// para que un nombre con < > & o comillas no rompa la pantalla.
-function esc(v){
-  return (v == null ? "" : String(v)).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// El código de la obra SIN el sufijo « · dd-mm-yyyy hh:mm» que los paquetes viejos le ponían a una «versión nueva».
+function claveObra(p){ return str(p && p.cod).split(" · ")[0].trim(); }
+
+function fmtFechaISO(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str(iso));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : str(iso);
 }
 
-// ==========================================================================
-// VALIDACIÓN DE PROYECTOS — un archivo incompleto o con datos raros nunca debe
-// tumbar la app: se rellenan los campos que falten con valores seguros.
-// ==========================================================================
-const num = (x, def=0) => { const n = (typeof x === "string" && x.trim() === "") ? NaN : Number(x); return isFinite(n) ? n : def; };
-const txt = x => (x == null ? "" : String(x));
-const esObjeto = x => x !== null && typeof x === "object" && !Array.isArray(x);
-
+// --- APU / recursos / cronogramas: cada pieza se deja con la forma que el visor pinta, aunque el archivo traiga menos ---
 function normalizarApu(a){
-  if(!esObjeto(a) || !Array.isArray(a.grupos)) return undefined;
-  return {
-    ...a,
-    grupos: a.grupos.filter(esObjeto).map(g => ({
-      ...g, nombre: txt(g.nombre), subtotal: num(g.subtotal),
-      items: (Array.isArray(g.items) ? g.items : []).filter(esObjeto).map(it => ({
-        ...it, nm: txt(it.nm), unid: txt(it.unid), cant: num(it.cant), precio: num(it.precio), rend: num(it.rend, 1), subtotal: num(it.subtotal),
-      })),
-    })),
-    costoDirecto: num(a.costoDirecto), costoIndirecto: num(a.costoIndirecto), precioOferta: num(a.precioOferta),
-  };
-}
-
-// Devuelve el proyecto limpio, o null si el archivo no es un proyecto reconocible.
-function normalizarProyecto(p){
-  if(!esObjeto(p) || !txt(p.cod).trim() || !txt(p.nombre).trim() || !Array.isArray(p.rubros)) return null;
-  const rubrosCrudos = p.rubros.filter(esObjeto);
-  let n = Array.isArray(p.cronoPeriodos) ? p.cronoPeriodos.length : 0;
-  rubrosCrudos.forEach(r => { if(Array.isArray(r.crono)) n = Math.max(n, r.crono.length); });
-  const cronoPeriodos = Array.from({length: Math.max(n,1)}, (_,i) => (Array.isArray(p.cronoPeriodos) && p.cronoPeriodos[i] != null) ? txt(p.cronoPeriodos[i]) : "Periodo " + (i+1));
-  const rubros = rubrosCrudos.map((r,i) => ({
-    ...r, item: txt(r.item != null ? r.item : i+1), cod: txt(r.cod), desc: txt(r.desc), unidad: txt(r.unidad),
-    cant: num(r.cant), pu: num(r.pu),
-    crono: Array.from({length: cronoPeriodos.length}, (_,k) => num(Array.isArray(r.crono) ? r.crono[k] : 0)),
-    apu: normalizarApu(r.apu),
+  if(!esObjeto(a)) return null;
+  const grupos = lista(a.grupos).filter(esObjeto).map(g => ({
+    nombre: str(g.nombre), subtotal: num(g.subtotal),
+    items: lista(g.items).filter(esObjeto).map(it => ({ nm: str(it.nm), unid: str(it.unid), cant: num(it.cant), precio: num(it.precio), rend: num(it.rend), subtotal: num(it.subtotal) })),
   }));
-  const recursos = {};
-  if(esObjeto(p.recursos)) Object.keys(p.recursos).forEach(tipo => {
-    if(!Array.isArray(p.recursos[tipo])) return;
-    recursos[tipo] = p.recursos[tipo].filter(esObjeto).map(it => ({
-      ...it, nm: txt(it.nm), unid: txt(it.unid), precio: num(it.precio),
-      cantPeriodo: Array.from({length: cronoPeriodos.length}, (_,k) => num(Array.isArray(it.cantPeriodo) ? it.cantPeriodo[k] : 0)),
-    }));
+  if(grupos.length === 0) return null;
+  return { grupos, costoDirecto: num(a.costoDirecto), costoIndirecto: num(a.costoIndirecto), precioOferta: num(a.precioOferta) };
+}
+
+function normalizarRecursos(r){
+  const out = {};
+  if(!esObjeto(r)) return out;
+  Object.keys(r).forEach(tipo => {
+    const items = lista(r[tipo]).filter(esObjeto).map(it => ({ nm: str(it.nm), unid: str(it.unid), precio: num(it.precio), cantPeriodo: lista(it.cantPeriodo).map(num) }));
+    if(items.length) out[tipo] = items;
   });
-  const d = esObjeto(p.datos) ? p.datos : {};
-  const datos = {...d};
-  ["institucion","proyecto","ubicacion","oferente","firma","cargo","ciudad","fecha","plazo","registroProfesional","nota"].forEach(k => datos[k] = txt(d[k]));
-  datos.pctIndirectos = num(d.pctIndirectos); datos.pctUtilidad = num(d.pctUtilidad);
-  const sumaRubros = rubros.reduce((acc,r) => acc + r.cant*r.pu, 0);
+  return out;
+}
+
+function normalizarFechas(f){
+  return lista(f).filter(esObjeto).map(x => ({ nm: str(x.nm), desde: str(x.desde), hasta: str(x.hasta), dias: num(x.dias) }));
+}
+
+function normalizarCronogramaHist(c, nRubros){
   return {
-    ...p, cod: txt(p.cod).trim(), nombre: txt(p.nombre).trim(), cliente: txt(p.cliente || datos.institucion),
-    total: num(p.total, sumaRubros), avance: Math.min(100, Math.max(0, num(p.avance))),
-    datos, rubros, cronoPeriodos, recursos,
+    id: str(c.id), nombre: str(c.nombre) || "Cronograma", tipo: str(c.tipo), numBase: num(c.numBase),
+    vigente: !!c.vigente, mostrado: !!c.mostrado, fechaCreacion: str(c.fechaCreacion), motivo: str(c.motivo), aprobadoPor: str(c.aprobadoPor),
+    plazoDias: num(c.plazoDias), fechaInicio: str(c.fechaInicio), periodos: lista(c.periodos).map(str), fechas: normalizarFechas(c.fechas),
+    pct: Array.isArray(c.pct) ? Array.from({length: nRubros}, (_, i) => Array.isArray(c.pct[i]) ? c.pct[i].map(num) : null) : null,
   };
 }
 
-// 💡 Búsqueda por PALABRA COMPLETA: "peón" tiene que encontrar "Peón de albañil" o "Peón 2",
-// pero NO "campeón" ni "campeonato" — la coincidencia no puede estar pegada a otra letra o número
-// (las vocales con tilde y la ñ cuentan como letra, para no cortar la palabra a la mitad).
+// Convierte lo que venga del archivo (paquete nuevo, de antes, o a medias) en un proyecto con TODOS sus campos. Nunca revienta por algo que falte.
+function normalizarPaquete(raw){
+  const d = esObjeto(raw.datos) ? raw.datos : {};
+  const p = {
+    cod: str(raw.cod), nombre: str(raw.nombre), cliente: str(raw.cliente) || str(d.institucion),
+    total: num(raw.total), avance: Math.max(0, Math.min(100, num(raw.avance))),
+    datos: {
+      institucion: str(d.institucion), proyecto: str(d.proyecto), ubicacion: str(d.ubicacion), oferente: str(d.oferente), firma: str(d.firma), cargo: str(d.cargo),
+      ciudad: str(d.ciudad), fecha: str(d.fecha), plazo: str(d.plazo), registroProfesional: str(d.registroProfesional), nota: str(d.nota),
+      pctIndirectos: num(d.pctIndirectos), pctUtilidad: num(d.pctUtilidad),
+    },
+    rubros: lista(raw.rubros).filter(esObjeto).map(r => ({
+      item: str(r.item), cod: str(r.cod), desc: str(r.desc), unidad: str(r.unidad), cant: num(r.cant), pu: num(r.pu),
+      crono: lista(r.crono).map(num), apu: normalizarApu(r.apu),
+      _cronoOriginal: Array.isArray(r.cronoOriginal) ? r.cronoOriginal.map(num) : null,   // paquetes del 10-dic
+    })),
+    cronoPeriodos: lista(raw.cronoPeriodos).map(str),
+    recursos: normalizarRecursos(raw.recursos),
+    generado: str(raw.generado), origen: str(raw.origen),
+    cronograma: esObjeto(raw.cronograma) ? { id: str(raw.cronograma.id), numBase: num(raw.cronograma.numBase), nombre: str(raw.cronograma.nombre), esReprogramacion: !!raw.cronograma.esReprogramacion,
+      fechaInicio: str(raw.cronograma.fechaInicio), plazoDias: num(raw.cronograma.plazoDias), fechas: normalizarFechas(raw.cronograma.fechas) } : null,
+    figuras: {}, cronogramas: [], manifiesto: null, avisos: [],
+    libroObra: esObjeto(raw.libroObra) ? raw.libroObra : null,   // la parte de arriba del libro de obra, ya llena por el programa (la usa el modulo del libro)
+  };
+  const n = p.rubros.length;
+  // un archivo a medias: los periodos que falten se nombran «Periodo n» y cada rubro / recurso se completa con ceros hasta el largo del cronograma
+  let np = p.cronoPeriodos.length;
+  if(np > 0) p.rubros.forEach(r => { np = Math.max(np, r.crono.length); });
+  if(np > p.cronoPeriodos.length) for(let i = p.cronoPeriodos.length; i < np; i++) p.cronoPeriodos.push("Periodo " + (i + 1));
+  if(np > 0){
+    p.rubros.forEach(r => { while(r.crono.length < np) r.crono.push(0); });
+    Object.keys(p.recursos).forEach(t => p.recursos[t].forEach(it => { while(it.cantPeriodo.length < np) it.cantPeriodo.push(0); }));
+  }
+  // sin el total en el archivo, el total es la suma de los rubros
+  const totalCrudo = raw.total;
+  if(totalCrudo == null || (typeof totalCrudo === "string" && totalCrudo.trim() === "") || !isFinite(Number(totalCrudo))) p.total = p.rubros.reduce((a, r) => a + r.cant * r.pu, 0);
+
+  // ---- la etiqueta (paquetes nuevos). Sin etiqueta = paquete de antes: se deduce de lo que trae ----
+  if(esObjeto(raw.manifiesto)){
+    const m = raw.manifiesto;
+    p.manifiesto = { formato: num(m.formato) || 1, codObra: str(m.codObra) || claveObra(p), secciones: lista(m.secciones).map(str), cronogramaVigente: str(m.cronogramaVigente), cronogramaMostrado: str(m.cronogramaMostrado), generado: str(m.generado) || p.generado };
+    if(p.manifiesto.formato > FORMATO_ACTUAL) p.avisos.push("Este archivo viene de una versión más nueva del programa: puede traer cosas que este visor todavía no muestra. Actualice el ETR Visor.");
+  }
+
+  // ---- el historial de cronogramas ----
+  if(Array.isArray(raw.cronogramas) && raw.cronogramas.filter(esObjeto).length){
+    p.cronogramas = raw.cronogramas.filter(esObjeto).map(c => normalizarCronogramaHist(c, n));
+  } else if(p.cronoPeriodos.length){
+    const cr = p.cronograma;
+    const hayOriginal = Array.isArray(raw.cronoPeriodosOriginal) && p.rubros.some(r => r._cronoOriginal);
+    if(hayOriginal){   // el paquete del 10-dic: la reprogramación vigente + el original aparte
+      p.cronogramas.push({ id:"ORIGINAL", nombre:"Cronograma original (contrato)", tipo:"linea_base_0", numBase:0, vigente:false, mostrado:false, fechaCreacion:"", motivo:"", aprobadoPor:"", plazoDias:0, fechaInicio:"",
+        periodos: raw.cronoPeriodosOriginal.map(str), fechas:[], pct: p.rubros.map(r => r._cronoOriginal) });
+    }
+    p.cronogramas.push({ id: cr && cr.id ? cr.id : "UNICO", nombre: cr && cr.nombre ? cr.nombre : "Cronograma", tipo: cr && cr.esReprogramacion ? "reprogramacion" : "oferta", numBase: cr ? cr.numBase : 0,
+      vigente:true, mostrado:true, fechaCreacion:"", motivo:"", aprobadoPor:"", plazoDias: cr ? cr.plazoDias : 0, fechaInicio: cr ? cr.fechaInicio : "", periodos: p.cronoPeriodos.slice(), fechas: cr ? cr.fechas : [], pct:null });
+  }
+  p.rubros.forEach(r => { delete r._cronoOriginal; });
+  // exactamente UN vigente y UN mostrado, pase lo que pase
+  if(p.cronogramas.length){
+    if(p.cronogramas.filter(c => c.vigente).length !== 1){
+      const vig = (p.manifiesto && p.cronogramas.find(c => c.id === p.manifiesto.cronogramaVigente)) || [...p.cronogramas].reverse().find(c => c.tipo !== "oferta") || p.cronogramas[0];
+      p.cronogramas.forEach(c => { c.vigente = (c === vig); });
+    }
+    if(p.cronogramas.filter(c => c.mostrado).length !== 1){
+      const mos = (p.manifiesto && p.cronogramas.find(c => c.id === p.manifiesto.cronogramaMostrado)) || p.cronogramas.find(c => c.vigente);
+      p.cronogramas.forEach(c => { c.mostrado = (c === mos); });
+    }
+    // el que se muestra primero usa los periodos y los % del archivo («cronoPeriodos» y el «crono» de cada rubro)
+    const m = p.cronogramas.find(c => c.mostrado);
+    if(m){ m.pct = null; if(p.cronoPeriodos.length) m.periodos = p.cronoPeriodos.slice(); else p.cronoPeriodos = m.periodos.slice(); }
+  }
+
+  // ---- el complementario y el costo + % (dentro del paquete) ----
+  if(esObjeto(raw.figuras)){
+    Object.keys(raw.figuras).forEach(k => {
+      const f = raw.figuras[k];
+      if(esObjeto(f) && Array.isArray(f.rubros)){
+        const nf = normalizarPaquete(Object.assign({}, f, { datos: esObjeto(f.datos) ? f.datos : raw.datos, cod: f.cod || (str(raw.cod) + "::" + k), nombre: f.nombre || (str(raw.nombre) + " — " + k), figuras: null }));
+        p.figuras[k] = nf;   // una figura no lleva otras figuras
+      }
+    });
+  }
+  return p;
+}
+
+// ¿Sirve este archivo? (lo mínimo: cod, nombre y una lista de rubros)
+function validarPaquete(raw){
+  if(!esObjeto(raw)) return { ok:false, error:"Ese archivo no tiene la forma de un proyecto de ETR APUS PRO." };
+  if(!raw.cod || !raw.nombre || !Array.isArray(raw.rubros)) return { ok:false, error:"Ese archivo no tiene la forma de un proyecto de ETR APUS PRO." };
+  return { ok:true };
+}
+
+// Las pantallas que corresponden: lo que la etiqueta dice que trae Y que de verdad trae. Sin etiqueta, solo lo que trae.
+function seccionesDe(p){
+  const tiene = {
+    datos: true,
+    presupuesto: p.rubros.length > 0,
+    apu: p.rubros.some(r => r.apu),
+    cronograma: p.cronoPeriodos.length > 0 && p.rubros.length > 0,
+    recursos: Object.keys(p.recursos).length > 0 && p.cronoPeriodos.length > 0,
+    historialCronogramas: p.cronogramas.length > 1,
+    complementario: !!p.figuras.complementario,
+    costoMas: !!p.figuras.costoMas,
+  };
+  const decl = p.manifiesto && p.manifiesto.secciones.length ? p.manifiesto.secciones : null;
+  const out = {};
+  Object.keys(tiene).forEach(k => { out[k] = tiene[k] && (decl === null || k === "datos" || decl.includes(k)); });
+  return out;
+}
+
+// Los % por periodo de un rubro en un cronograma del historial (el mostrado los trae en el «crono» del rubro).
+function pctDe(p, crono, iRubro){
+  const n = crono.periodos.length;
+  const fila = crono.mostrado ? p.rubros[iRubro].crono : (crono.pct ? crono.pct[iRubro] : null);
+  const out = new Array(n).fill(0);
+  if(fila) for(let i = 0; i < n && i < fila.length; i++) out[i] = num(fila[i]);
+  return out;
+}
+
+function cronogramaVigente(p){ return p.cronogramas.find(c => c.vigente) || null; }
+function cronogramaMostrado(p){ return p.cronogramas.find(c => c.mostrado) || null; }
+
+// Un cronograma en una línea: «Reprogramación 1 · 12 periodos · 01/03/2026 al 28/02/2027»
+function resumenCronograma(c){
+  const f = c.fechas.length ? ` · ${fmtFechaISO(c.fechas[0].desde)} al ${fmtFechaISO(c.fechas[c.fechas.length - 1].hasta)}` : "";
+  return `${c.nombre} · ${c.periodos.length} periodos${f}`;
+}
+
+// ¿Qué hacer con un paquete que llega, sabiendo lo que el celular ya tiene?  agregar | reemplazar | igual | mas_viejo
+function decidirImportacion(existentes, nuevo){
+  const clave = claveObra(nuevo);
+  const ex = existentes.find(x => claveObra(x) === clave);
+  if(!ex) return { accion:"agregar", existente:null };
+  if(ex.generado && nuevo.generado && ex.generado === nuevo.generado) return { accion:"igual", existente:ex };
+  if(ex.generado && nuevo.generado && nuevo.generado < ex.generado) return { accion:"mas_viejo", existente:ex };
+  return { accion:"reemplazar", existente:ex };
+}
+
+// Pone el paquete en la lista. Si reemplaza, la versión anterior queda en «_versiones» (las últimas MAX_VERSIONES_ANTERIORES). Devuelve la lista nueva.
+function aplicarImportacion(existentes, nuevo, decision){
+  const clave = claveObra(nuevo);
+  if(decision.accion === "agregar") return existentes.concat([nuevo]);
+  const ex = decision.existente;
+  const copiaEx = Object.assign({}, ex); const prev = lista(ex._versiones); delete copiaEx._versiones;
+  nuevo._versiones = [copiaEx].concat(prev).slice(0, MAX_VERSIONES_ANTERIORES);
+  return existentes.map(x => claveObra(x) === clave ? nuevo : x);
+}
+
+// Todo junto: del texto del archivo a «qué hacer». No toca pantalla ni almacenamiento.
+function prepararImportacion(texto, existentes){
+  let raw;
+  texto = String(texto == null ? "" : texto).replace(/^\uFEFF/, "").trim();
+  if(!texto) return { ok:false, error:"El archivo está vacío. Vuelva a exportarlo desde ETR APUS PRO." };
+  try { raw = JSON.parse(texto); } catch(e){ return { ok:false, error:"No se pudo leer ese archivo: está dañado o no es el que genera ETR APUS PRO. Vuelva a exportarlo." }; }
+  const v = validarPaquete(raw);
+  if(!v.ok) return v;
+  const nuevo = normalizarPaquete(raw);
+  const decision = decidirImportacion(existentes, nuevo);
+  return { ok:true, nuevo, decision };
+}
+
+// --- Búsqueda por PALABRA COMPLETA: "peón" tiene que encontrar "Peón de albañil" pero NO "campeón" ---
 function esLetraODigito(c){ return /[a-z0-9áéíóúüñ]/i.test(c); }
 function coincideCompleta(texto, termino){
   if(!termino) return true;
@@ -499,26 +652,208 @@ function coincideCompleta(texto, termino){
   }
 }
 
-let state = { view:"projects", proj:null, rubro:null, projTab:"datos", cronoTab:"Valorado", periodo:0, search:"", highlightItem:null };
-const stack = [];
-let avisoImport = null;   // mensaje de la última importación {texto, ok}
+// --- BÚSQUEDA TOLERANTE (16-dic): sin tildes, sin mayúsculas, varias palabras en cualquier orden ("zanja excavacion" encuentra «Excavación de zanja»).
+function sinTildes(t){ return str(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function coincideTolerante(texto, consulta){
+  const palabras = sinTildes(consulta).split(/[^a-z0-9]+/).filter(Boolean);
+  if(!palabras.length) return true;
+  const t = sinTildes(texto);
+  return palabras.every(w => t.indexOf(w) >= 0);
+}
 
-// El botón "atrás" del celular y la flecha de la app hacen lo mismo: volver a la pantalla anterior
-// (en vez de salir de la app).
+// La llave de un rubro (para favoritos y recientes): item + código.
+function claveRubro(r){ return str(r.item) + "|" + str(r.cod); }
+
+// --- CRONOGRAMA: barras por capítulo y avance PREVISTO a una fecha. Solo con datos del paquete: no inventa avance real.
+function capituloDe(r){ const m = /^\s*(\d+)/.exec(str(r.item)); return m ? m[1] : "—"; }
+
+function ganttPorCapitulo(p, crono){
+  const n = crono.periodos.length, caps = [], idx = {};
+  p.rubros.forEach((r, i) => {
+    const id = capituloDe(r);
+    if(!(id in idx)){ idx[id] = caps.length; caps.push({ id: id, rubros: 0, monto: 0, por: new Array(n).fill(0), primero: -1, ultimo: -1 }); }
+    const c = caps[idx[id]], monto = r.cant * r.pu, pc = pctDe(p, crono, i);
+    c.rubros++; c.monto += monto;
+    for(let k = 0; k < n; k++) c.por[k] += monto * pc[k] / 100;
+  });
+  caps.forEach(c => { c.por.forEach((v, k) => { if(v > 0){ if(c.primero < 0) c.primero = k; c.ultimo = k; } }); });
+  return caps;
+}
+
+function fechaISODe(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function diaNum(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str(iso)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : NaN; }
+
+// Qué porcentaje de la obra DEBERÍA llevarse a la fecha «hoyISO» según el cronograma. Estados: sin_fechas | antes | en_curso | despues | sin_programa.
+function avancePrevisto(p, crono, hoyISO){
+  const n = crono.periodos.length, f = crono.fechas;
+  const mensual = new Array(n).fill(0);
+  p.rubros.forEach((r, i) => { const pc = pctDe(p, crono, i), m = r.cant * r.pu; for(let k = 0; k < n; k++) mensual[k] += m * pc[k] / 100; });
+  const programado = mensual.reduce((a, x) => a + x, 0);
+  const base = { programado: programado, montoObra: p.rubros.reduce((a, r) => a + r.cant * r.pu, 0), hoy: hoyISO };
+  if(!(programado > 0)) return Object.assign(base, { estado: "sin_programa", pct: 0, monto: 0 });
+  if(!f.length || isNaN(diaNum(f[0].desde)) || isNaN(diaNum(f[f.length - 1].hasta))) return Object.assign(base, { estado: "sin_fechas", pct: 0, monto: 0 });
+  const hoy = diaNum(hoyISO), ini = diaNum(f[0].desde), fin = diaNum(f[f.length - 1].hasta);
+  if(hoy < ini) return Object.assign(base, { estado: "antes", pct: 0, monto: 0, inicio: f[0].desde, dias: Math.round(ini - hoy) });
+  if(hoy > fin) return Object.assign(base, { estado: "despues", pct: 100, monto: programado, fin: f[f.length - 1].hasta });
+  let acum = 0, actual = 0, fraccion = 0;
+  for(let k = 0; k < n && k < f.length; k++){
+    const d = diaNum(f[k].desde), h = diaNum(f[k].hasta);
+    if(hoy > h) acum += mensual[k];
+    else if(hoy >= d){ actual = k; fraccion = (hoy - d + 1) / (h - d + 1); acum += mensual[k] * fraccion; break; }
+    else { actual = k; break; }   // hoy cae entre periodos (una suspension): no se suma nada mas
+  }
+  return Object.assign(base, { estado: "en_curso", pct: acum / programado * 100, monto: acum, periodo: actual + 1, fraccion: fraccion, diasTranscurridos: Math.round(hoy - ini + 1), diasTotal: Math.round(fin - ini + 1) });
+}
+
+// --- APU de un vistazo: los cuatro grupos con su subtotal y su parte del costo directo
+function resumenApu(apu){
+  const orden = ["Materiales", "Mano de Obra", "Equipo", "Transporte"];
+  const total = apu.grupos.reduce((a, g) => a + g.subtotal, 0);
+  const grupos = apu.grupos.slice().sort((a, b) => { const i = orden.indexOf(a.nombre), j = orden.indexOf(b.nombre); return (i < 0 ? 9 : i) - (j < 0 ? 9 : j); });
+  return grupos.map(g => ({ nombre: g.nombre, subtotal: g.subtotal, pct: total > 0 ? g.subtotal / total * 100 : 0, items: g.items.length }));
+}
+
+// --- Compartir un rubro o su APU como texto (WhatsApp: *negrita*)
+function textoRubro(p, r){
+  return ["*" + p.nombre + "*", "Rubro " + r.item + " · " + r.cod, r.desc, "Cantidad: " + fmtNum(r.cant) + " " + r.unidad, "Precio unitario: " + fmt$(r.pu), "*Total: " + fmt$(r.cant * r.pu) + "*"].join("\n");
+}
+function textoApu(p, r){
+  const l = [textoRubro(p, r)];
+  if(r.apu){
+    l.push("", "*Análisis de precios*");
+    r.apu.grupos.forEach(g => {
+      l.push("", "*" + g.nombre.toUpperCase() + "* — " + fmt$(g.subtotal));
+      g.items.forEach(it => l.push("• " + it.nm + (it.unid === "%" ? ": " + fmtN(it.cant, 1, 2) + "%" : ": " + fmtNum(it.cant) + " " + it.unid + " × " + fmt$(it.precio)) + " = " + fmt$(it.subtotal)));
+    });
+    l.push("", "Costo directo: " + fmt$(r.apu.costoDirecto), "Indirectos: " + fmt$(r.apu.costoIndirecto), "*Precio unitario: " + fmt$(r.apu.precioOferta) + "*");
+  }
+  return l.join("\n");
+}
+// </LOGICA_PAQUETE>
+
+// ==========================================================================
+// ALMACÉN (16-dic) — dónde se guardan las obras en el celular. Antes: localStorage (5 a 10 MB, y si se llenaba fallaba SIN avisar).
+// Ahora: IndexedDB (mucho más grande) y, si el teléfono no la tiene, localStorage; en los dos casos el guardado DICE si falló.
+// ==========================================================================
+const VERSION_VISOR = "1.2";
+const Almacen = (function(){
+  let db = null, modo = "ninguno";
+  const LS_VIEJO = "etr_proyectos_importados", LS_V2 = "etr_obras_v2";
+
+  function abrirIDB(){
+    return new Promise((res, rej) => {
+      if(!window.indexedDB) return rej(new Error("sin IndexedDB"));
+      const rq = indexedDB.open("etr_visor", 1);
+      rq.onupgradeneeded = () => {
+        const d = rq.result;
+        if(!d.objectStoreNames.contains("obras")) d.createObjectStore("obras", {keyPath:"clave"});
+        if(!d.objectStoreNames.contains("kv")) d.createObjectStore("kv", {keyPath:"k"});
+      };
+      rq.onsuccess = () => res(rq.result);
+      rq.onerror = () => rej(rq.error);
+    });
+  }
+  function pedir(store, escritura, f){
+    return new Promise((res, rej) => {
+      const t = db.transaction(store, escritura ? "readwrite" : "readonly");
+      const r = f(t.objectStore(store));
+      t.oncomplete = () => res(r ? r.result : undefined);
+      t.onabort = t.onerror = () => rej(t.error || new Error("No se pudo guardar"));
+    });
+  }
+  function lsLeer(){ try { return JSON.parse(localStorage.getItem(LS_V2) || "[]"); } catch(e){ return []; } }
+  function textoError(e){
+    const n = e && (e.name || ""); const m = e && (e.message || "");
+    if(n === "QuotaExceededError" || /quota/i.test(m)) return "No cabe en el celular: no se guardó. Borre alguna obra que ya no use y vuelva a intentar.";
+    return "No se pudo guardar en el celular" + (m ? " (" + m + ")" : "") + ".";
+  }
+
+  async function iniciar(){
+    try { db = await abrirIDB(); modo = "idb"; }
+    catch(e){ db = null; modo = "ls"; }
+    await migrarDeLaVersionVieja();
+    return modo;
+  }
+  // Lo que la versión 1.0 guardó en localStorage pasa al almacén nuevo (agrupando las «versiones nuevas» con fecha en el código como versiones de la misma obra).
+  async function migrarDeLaVersionVieja(){
+    let viejo = [];
+    try { viejo = JSON.parse(localStorage.getItem(LS_VIEJO) || "[]"); } catch(e){ viejo = []; }
+    if(!Array.isArray(viejo) || viejo.length === 0) return;
+    // la obra de ejemplo de la versión 1.0 se descarta: nunca fue una obra real
+    viejo = viejo.filter(x => !(x && x.cod === "PROY-0000000031" && x.nombre === "Cerramiento y Cancha Barrio Las Flores"));
+    let lst = [];
+    viejo.filter(x => validarPaquete(x).ok).map(normalizarPaquete).sort((a, b) => str(a.generado).localeCompare(str(b.generado))).forEach(p => {
+      const d = decidirImportacion(lst, p);
+      lst = d.accion === "igual" || d.accion === "mas_viejo" ? lst : aplicarImportacion(lst, p, d);
+    });
+    for(const p of lst){ const g = await guardar(p); if(!g.ok) return; }   // si algo no cupo, NO se borra lo viejo
+    try { localStorage.removeItem(LS_VIEJO); } catch(e){}
+  }
+  async function todos(){
+    try {
+      if(modo === "idb") return await pedir("obras", false, s => s.getAll());
+      return lsLeer();
+    } catch(e){ return []; }
+  }
+  async function guardar(p){
+    p.clave = claveObra(p);
+    try {
+      if(modo === "idb") await pedir("obras", true, s => s.put(p));
+      else {
+        const l = lsLeer().filter(x => x.clave !== p.clave); l.push(p);
+        localStorage.setItem(LS_V2, JSON.stringify(l));
+      }
+      return { ok:true };
+    } catch(e){ return { ok:false, error: textoError(e) }; }
+  }
+  async function borrar(clave){
+    try {
+      if(modo === "idb") await pedir("obras", true, s => s.delete(clave));
+      else localStorage.setItem(LS_V2, JSON.stringify(lsLeer().filter(x => x.clave !== clave)));
+      return { ok:true };
+    } catch(e){ return { ok:false, error: textoError(e) }; }
+  }
+  // un rinconcito para los módulos que se enchufan (libro de obra…): clave → valor
+  async function kvLeer(k){
+    try {
+      if(modo === "idb"){ const r = await pedir("kv", false, s => s.get(k)); return r ? r.v : undefined; }
+      const v = localStorage.getItem("etr_kv_" + k); return v == null ? undefined : JSON.parse(v);
+    } catch(e){ return undefined; }
+  }
+  async function kvGuardar(k, v){
+    try {
+      if(modo === "idb") await pedir("kv", true, s => s.put({k, v}));
+      else localStorage.setItem("etr_kv_" + k, JSON.stringify(v));
+      return { ok:true };
+    } catch(e){ return { ok:false, error: textoError(e) }; }
+  }
+  return { iniciar, todos, guardar, borrar, kvLeer, kvGuardar, get modo(){ return modo; } };
+})();
+
+// ==========================================================================
+// PANTALLAS
+// ==========================================================================
+const DATA = { proyectos: [] };
+const ETIQUETAS_SECCION = { datos:"Datos generales", presupuesto:"Presupuesto", apu:"Análisis de precios", cronograma:"Cronograma", recursos:"Materiales, mano de obra, equipo y transporte por periodo",
+  historialCronogramas:"Historial de cronogramas", complementario:"Complementario", costoMas:"Costo + %" };
+
+// clave de la obra abierta, versión anterior que se está mirando (índice en _versiones) y figura (complementario / costoMas)
+let state = { view:"projects", clave:null, version:null, figura:null, rubroIdx:null, projTab:"datos", cronoTab:"Valorado", cronoId:null, periodo:0, search:"", highlightItem:null };
+const stack = [];
+
+// El botón «atrás» del celular y la flecha de la app hacen lo mismo: volver a la pantalla anterior (en vez de salir de la app).
 function go(next){
-  stack.push(JSON.parse(JSON.stringify(state)));
-  avisoImport = null;
+  stack.push({...state});
   state = {...state, ...next};
   try { history.pushState({n: stack.length}, ""); } catch(e){}
   render();
 }
-function back(){ if(stack.length){ state = stack.pop(); avisoImport = null; render(); } }
+function back(){ if(stack.length){ state = stack.pop(); render(); } }
 function irAlInicio(){
-  stack.length = 0; avisoImport = null;
-  state = { view:"projects", proj:null, rubro:null, projTab:"datos", cronoTab:"Valorado", periodo:0, search:"", highlightItem:null };
+  stack.length = 0;
+  state = { view:"projects", clave:null, version:null, figura:null, rubroIdx:null, projTab:"datos", cronoTab:"Valorado", cronoId:null, periodo:0, search:"", highlightItem:null };
   render();
 }
-
 document.getElementById("btnBack").addEventListener("click", ()=>{
   if(!stack.length) return;
   try { history.back(); } catch(e){ back(); }
@@ -526,6 +861,114 @@ document.getElementById("btnBack").addEventListener("click", ()=>{
 window.addEventListener("popstate", back);
 
 function el(html){ const t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstElementChild; }
+
+function proyectoBase(){ return DATA.proyectos.find(x => claveObra(x) === state.clave) || null; }
+function proyectoActual(){
+  let p = proyectoBase();
+  if(!p) return null;
+  if(state.version != null && p._versiones && p._versiones[state.version]) p = p._versiones[state.version];
+  if(state.figura && p.figuras && p.figuras[state.figura]) p = p.figuras[state.figura];
+  return p;
+}
+
+// ---------- AJUSTES: tema (sigue al teléfono o se fija a mano) y tamaño de letra; se recuerdan en este celular ----------
+const ZOOMS = [0.9, 1, 1.15, 1.3, 1.45];
+function leerAjuste(k, def){ try { const v = localStorage.getItem(k); return v == null ? def : v; } catch(e){ return def; } }
+function guardarAjuste(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function aplicarAjustes(){
+  const t = leerAjuste("etr_tema", "auto");
+  if(t === "claro") document.documentElement.setAttribute("data-theme", "light");
+  else if(t === "oscuro") document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  const z = Number(leerAjuste("etr_zoom", "1"));
+  document.documentElement.style.setProperty("--zoom", String(ZOOMS.includes(z) ? z : 1));
+}
+function cambiarZoom(delta){
+  const z = Number(leerAjuste("etr_zoom", "1")); let i = ZOOMS.indexOf(z); if(i < 0) i = 1;
+  i = Math.max(0, Math.min(ZOOMS.length - 1, i + delta));
+  guardarAjuste("etr_zoom", String(ZOOMS[i])); aplicarAjustes();
+}
+function abrirAjustes(){
+  const f = el(`<div class="modal-fondo"><div class="modal"><h3>Ajustes</h3>
+    <div class="ajuste-fila"><span>Tema</span><span class="opc" id="opcTema"></span></div>
+    <div class="ajuste-fila"><span>Tamaño de letra</span><span class="opc"><button id="zMenos" aria-label="Letra más pequeña">A-</button><button id="zMas" aria-label="Letra más grande">A+</button></span></div>
+    <div class="txt" style="font-size:12px; color:var(--ink-dim); margin-top:8px;">ETR Visor ${esc(VERSION_VISOR)} · sin internet: funciona igual</div>
+    <div class="botones"><button class="principal" id="cerrarAj">Listo</button></div></div></div>`);
+  const pintarTema = () => {
+    const actual = leerAjuste("etr_tema", "auto"), caja = f.querySelector("#opcTema"); caja.innerHTML = "";
+    [["auto","Auto"],["claro","Claro"],["oscuro","Oscuro"]].forEach(([v, t]) => {
+      const b = el(`<button data-tema="${v}">${t}</button>`); if(v === actual) b.classList.add("on");
+      b.addEventListener("click", () => { guardarAjuste("etr_tema", v); aplicarAjustes(); pintarTema(); });
+      caja.appendChild(b);
+    });
+  };
+  pintarTema();
+  f.querySelector("#zMenos").addEventListener("click", () => cambiarZoom(-1));
+  f.querySelector("#zMas").addEventListener("click", () => cambiarZoom(1));
+  f.querySelector("#cerrarAj").addEventListener("click", () => f.remove());
+  f.addEventListener("click", ev => { if(ev.target === f) f.remove(); });
+  document.body.appendChild(f);
+}
+document.getElementById("btnAjustes").addEventListener("click", abrirAjustes);
+aplicarAjustes();
+
+// «Sin internet: funciona igual»: todo el visor viaja dentro del celular
+function textoRed(){ return navigator.onLine === false ? "Sin internet: funciona igual" : "Funciona sin internet"; }
+function pintarRed(){ document.querySelectorAll(".red").forEach(e => { e.textContent = textoRed(); e.classList.toggle("sin", navigator.onLine === false); }); }
+window.addEventListener("online", pintarRed); window.addEventListener("offline", pintarRed);
+
+// Favoritos y recientes de cada obra (los rubros que el fiscalizador pregunta seguido). Se guardan en el celular.
+const MARCAS = {};   // clave de obra -> { fav:[llaves], rec:[llaves], listo:bool }
+function marcasDe(clave){
+  if(!MARCAS[clave]){
+    MARCAS[clave] = { fav: [], rec: [], listo: false };
+    Promise.all([Almacen.kvLeer("fav:" + clave), Almacen.kvLeer("rec:" + clave)]).then(([f, r]) => {
+      const m = MARCAS[clave]; m.fav = Array.isArray(f) ? f : m.fav; m.rec = Array.isArray(r) ? r : m.rec; m.listo = true;
+      if(m.alListo) m.alListo();
+    });
+  }
+  return MARCAS[clave];
+}
+function alternarFavorito(clave, llave){
+  const m = marcasDe(clave), i = m.fav.indexOf(llave);
+  if(i >= 0) m.fav.splice(i, 1); else m.fav.push(llave);
+  return Almacen.kvGuardar("fav:" + clave, m.fav);
+}
+function anotarReciente(clave, llave){
+  const m = marcasDe(clave); m.rec = [llave].concat(m.rec.filter(x => x !== llave)).slice(0, 12);
+  return Almacen.kvGuardar("rec:" + clave, m.rec);
+}
+
+// Un cuadro de aviso o de pregunta DENTRO de la página (el WebView no muestra confirm() ni alert()). Devuelve el valor del botón que se toque.
+function dialogo(titulo, texto, botones){
+  return new Promise(res => {
+    const f = el(`<div class="modal-fondo"><div class="modal"><h3></h3><div class="txt"></div><div class="botones"></div></div></div>`);
+    f.querySelector("h3").textContent = titulo;
+    f.querySelector(".txt").textContent = texto;
+    botones.forEach(b => {
+      const x = document.createElement("button");
+      x.textContent = b.t; if(b.clase) x.className = b.clase;
+      x.addEventListener("click", () => { f.remove(); res(b.v); });
+      f.querySelector(".botones").appendChild(x);
+    });
+    document.body.appendChild(f);
+  });
+}
+
+// Obras con miles de rubros: se pintan de a FILAS_POR_PAGINA y un boton «Mostrar más» trae las siguientes (el celular no se traba).
+const FILAS_POR_PAGINA = 200;
+const TAM_MAX_ARCHIVO = 40 * 1024 * 1024;   // 40 MB (la versión de octubre ponía 8 MB; ahora las obras se guardan en IndexedDB y caben más)
+function botonMas(restantes, tope, repintar){
+  const b = el(`<button class="btn-mini sec" style="margin:10px auto; display:block;">Mostrar más (${restantes} restantes)</button>`);
+  b.addEventListener("click", ()=>{ state.tope = tope + FILAS_POR_PAGINA; repintar(); });
+  return b;
+}
+
+// Un buscador que repinta solo su lista (no toda la pantalla): el cursor no salta y en obras grandes no se siente lento.
+function conectarBuscador(inp, alCambiar){
+  if(!inp) return;
+  inp.addEventListener("input", () => { state.search = inp.value; state.tope = 0; alCambiar(); });
+}
 
 // ==========================================================================
 // ACTIVACIÓN (candado de la app) — cada celular genera su propio "código de
@@ -597,48 +1040,9 @@ async function activar(codigo){
     localStorage.setItem("etr_licencia", JSON.stringify(payload));
     return { ok:true };
   } catch(e){
-    return { ok:false, error:"No se pudo leer el código. Revísalo e inténtalo de nuevo." };
+    return { ok:false, error:"No se pudo leer el código. Revíselo e inténtelo de nuevo." };
   }
 }
-
-// ==========================================================================
-// PROYECTOS IMPORTADOS — el archivo que genera el programa de escritorio se
-// suma a la lista (nunca reemplaza), guardado en el propio celular.
-// ==========================================================================
-function cargarProyectosGuardados(){
-  DATA.proyectos = DATA.proyectos.map(normalizarProyecto).filter(Boolean);
-  try {
-    const extra = JSON.parse(localStorage.getItem("etr_proyectos_importados") || "[]");
-    if(!Array.isArray(extra)) return;
-    extra.forEach(crudo => {
-      const p = normalizarProyecto(crudo);   // un proyecto guardado dañado simplemente se omite
-      if(p && !DATA.proyectos.some(x=>x.cod===p.cod)) DATA.proyectos.push(p);
-    });
-  } catch(e){}
-}
-// Devuelve true si se pudo guardar en el celular (puede fallar si no hay espacio o el modo privado lo bloquea).
-function guardarProyectoImportado(p){
-  try {
-    let extra = JSON.parse(localStorage.getItem("etr_proyectos_importados") || "[]");
-    if(!Array.isArray(extra)) extra = [];
-    extra.push(p);
-    localStorage.setItem("etr_proyectos_importados", JSON.stringify(extra));
-    return true;
-  } catch(e){ return false; }
-}
-const PROYECTO_EJEMPLO_IMPORT = {
-  cod:"PROY-0000000031", nombre:"Cerramiento y Cancha Barrio Las Flores", cliente:"Junta Parroquial Las Flores", total:41280.90, avance:0,
-  datos:{ institucion:"Junta Parroquial Las Flores", proyecto:"Cerramiento perimetral y cancha de uso múltiple", ubicacion:"Barrio Las Flores",
-    oferente:"CONSTRUCTORA ANDINA CIA. LTDA.", firma:"Ing. Carlos Andrade Vera", cargo:"REPRESENTANTE LEGAL", ciudad:"Machala", fecha:"—",
-    plazo:"60 DIAS", registroProfesional:"", nota:"ESTOS PRECIOS NO INCLUYEN IVA.", pctIndirectos:18, pctUtilidad:0 },
-  rubros:[
-    {item:"1", cod:"201-01", desc:"Excavación de plintos a mano", unidad:"m3", cant:24, pu:9.8, crono:[100,0]},
-    {item:"2", cod:"301-05", desc:"Cadena de cimentación H.A. f'c=210", unidad:"m3", cant:12, pu:210.4, crono:[40,60]},
-    {item:"3", cod:"401-02", desc:"Malla de cerramiento galvanizada h=2.4m", unidad:"m", cant:180, pu:24.6, crono:[0,100]},
-  ],
-  cronoPeriodos:["MES 1","MES 2"],
-  recursos:{ Materiales:[{nm:"Malla galvanizada 2.4m", unid:"m", precio:18.0, cantPeriodo:[0,180]}], "Mano de Obra":[{nm:"Peón", unid:"hora", precio:3.3, cantPeriodo:[80,60]}], Equipo:[{nm:"Concretera", unid:"hora", precio:8, cantPeriodo:[10,4]}] },
-};
 
 function renderActivacion(){
   const deviceId = obtenerDeviceId();
@@ -647,17 +1051,17 @@ function renderActivacion(){
       <div style="width:64px;height:64px;"><img src="icon-192.png" alt="" style="width:100%;height:100%;object-fit:contain;"/></div>
       <div>
         <h2 style="font-family:'Manrope'; margin:0 0 4px; font-size:18px;">Activar ETR Visor</h2>
-        <div style="color:var(--ink-dim); font-size:13px; max-width:270px;">Ingresa el código de activación que te dio tu proveedor de ETR APUS PRO.</div>
+        <div style="color:var(--ink-dim); font-size:13px; max-width:270px;">Ingrese el código de activación que le dio su proveedor de ETR APUS PRO.</div>
       </div>
 
       <div style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:12px 16px; width:100%; max-width:280px;">
-        <div style="font-size:11px; color:var(--ink-dim); margin-bottom:4px;">Código de este celular (envíaselo a tu proveedor):</div>
+        <div style="font-size:11px; color:var(--ink-dim); margin-bottom:4px;">Código de este celular (envíelo a su proveedor):</div>
         <div style="font-family:'IBM Plex Mono'; font-weight:600; font-size:15px; letter-spacing:.03em; user-select:text; -webkit-user-select:text; overflow-wrap:anywhere;">${esc(deviceId)}</div>
         <button id="btnCopiarId" style="margin-top:8px; background:none; border:1px solid var(--line); color:var(--ink); padding:6px 12px; border-radius:8px; font-size:12px; cursor:pointer;">Copiar código</button>
       </div>
 
       <div class="search" style="width:100%; max-width:260px; margin:0;">
-        <textarea id="inpClave" placeholder="Pega aquí la clave de activación" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%; text-align:center; font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:.02em; resize:none; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--surface); color:var(--ink);"></textarea>
+        <textarea id="inpClave" placeholder="Pegue aquí la clave de activación" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%; text-align:center; font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:.02em; resize:none; border:1px solid var(--line); border-radius:10px; padding:10px; background:var(--surface); color:var(--ink);"></textarea>
       </div>
       <div id="errClave" style="color:var(--danger); font-size:12px; min-height:14px;"></div>
       <button id="btnActivar" style="background:var(--brand); color:var(--brand-ink); border:none; padding:12px 30px; border-radius:12px; font-family:'Manrope'; font-weight:700; font-size:14px; cursor:pointer;">Activar</button>
@@ -670,7 +1074,7 @@ function renderActivacion(){
       const t = b.textContent; b.textContent = "¡Copiado!";
       setTimeout(()=> b.textContent = t, 1500);
     } catch(e){
-      wrap.querySelector("#errClave").textContent = "No se pudo copiar. Mantén presionado el código para copiarlo a mano.";
+      wrap.querySelector("#errClave").textContent = "No se pudo copiar. Mantenga presionado el código para copiarlo a mano.";
     }
   });
   const intentar = async ()=>{
@@ -680,7 +1084,7 @@ function renderActivacion(){
     const res = await activar(v);
     btn.disabled = false; btn.textContent = "Activar";
     if(res.ok) render();
-    else wrap.querySelector("#errClave").textContent = res.error || "Código inválido. Revísalo e inténtalo de nuevo.";
+    else wrap.querySelector("#errClave").textContent = res.error || "Código inválido. Revíselo e inténtelo de nuevo.";
   };
   wrap.querySelector("#btnActivar").addEventListener("click", intentar);
   setTimeout(()=> wrap.querySelector("#inpClave").focus());
@@ -694,7 +1098,7 @@ function render(){
     console.error(err);
     const main = document.getElementById("main");
     main.innerHTML = "";
-    const caja = el(`<div class="error-box"><p>Algo salió mal al mostrar esta pantalla. Tus proyectos guardados no se perdieron.</p><button id="btnInicio">Volver al inicio</button></div>`);
+    const caja = el(`<div class="error-box"><p>Algo salió mal al mostrar esta pantalla. Sus proyectos guardados no se perdieron.</p><button id="btnInicio">Volver al inicio</button></div>`);
     caja.querySelector("#btnInicio").addEventListener("click", irAlInicio);
     main.appendChild(caja);
     document.getElementById("btnBack").hidden = true;
@@ -704,148 +1108,251 @@ function render(){
 function dibujar(){
   const main = document.getElementById("main");
   main.innerHTML = "";
-  const back = document.getElementById("btnBack");
+  const backBtn = document.getElementById("btnBack");
   const brandmark = document.getElementById("brandmark");
   const title = document.getElementById("pageTitle");
   const sub = document.getElementById("pageSub");
 
   if(!estaActivado()){
-    back.hidden = true; brandmark.hidden = true; title.hidden = true; sub.hidden = true;
+    backBtn.hidden = true; brandmark.hidden = true; title.hidden = true; sub.hidden = true;
     main.appendChild(renderActivacion());
     return;
   }
 
+  let p = state.view === "projects" ? null : proyectoActual();
+  if(state.view !== "projects" && !p){ state = {...state, view:"projects", clave:null, version:null, figura:null}; stack.length = 0; }
+
   if(state.view === "projects"){
-    back.hidden = true; brandmark.hidden = false; title.hidden = true; sub.hidden = true;
+    backBtn.hidden = true; brandmark.hidden = false; title.hidden = true; sub.hidden = true;
     main.appendChild(renderProjects());
   } else if(state.view === "project"){
-    back.hidden = false; brandmark.hidden = true; title.hidden = false; sub.hidden = false;
-    title.textContent = state.proj.nombre;
-    sub.textContent = state.proj.cliente;
+    backBtn.hidden = false; brandmark.hidden = true; title.hidden = false; sub.hidden = false;
+    title.textContent = p.nombre;
+    sub.textContent = p.cliente;
     main.appendChild(renderProject());
   } else if(state.view === "apu"){
-    back.hidden = false; brandmark.hidden = true; title.hidden = false; sub.hidden = false;
+    backBtn.hidden = false; brandmark.hidden = true; title.hidden = false; sub.hidden = false;
     title.textContent = "Análisis de precios";
-    sub.textContent = state.proj.nombre;
+    sub.textContent = p.nombre;
     main.appendChild(renderApu());
   }
 }
 
+// ---------------------------------------------------------------- LISTA DE OBRAS
 function renderProjects(){
   const wrap = el(`<div></div>`);
 
-  const importRow = el(`
+  wrap.appendChild(el(`
     <div style="display:flex; gap:8px; margin-bottom:4px;">
       <label for="fileImport" style="flex:1; display:flex; align-items:center; justify-content:center; gap:7px; background:var(--brand); color:var(--brand-ink); border-radius:12px; padding:11px; font-family:'Manrope'; font-weight:700; font-size:13px; cursor:pointer;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
         Importar proyecto
       </label>
       <input type="file" id="fileImport" accept="application/json,.json,.etrapu" hidden/>
-      <button id="btnEjemplo" title="Sumar un proyecto de ejemplo (para probar que se acumulan)" style="flex:none; width:44px; background:var(--surface); border:1px solid var(--line); border-radius:12px; color:var(--ink-dim); cursor:pointer;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="margin:auto;"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-      </button>
     </div>
-  `);
-  wrap.appendChild(importRow);
-  wrap.appendChild(el(`<div id="importMsg" role="status" style="font-size:12px; line-height:1.35; color:var(--ink-dim); text-align:center; min-height:14px; margin-bottom:10px;"></div>`));
+  `));
+  const msg = el(`<div id="importMsg" style="font-size:11.5px; color:var(--ink-dim); text-align:center; min-height:14px; margin:6px 0 10px;"></div>`);
+  wrap.appendChild(msg);
+  if(state.mensaje){ msg.style.color = state.mensaje.error ? "var(--danger)" : "var(--brand)"; msg.textContent = state.mensaje.texto; state.mensaje = null; }
 
   wrap.appendChild(el(`
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="searchProj" placeholder="Buscar proyecto o cliente..." value="${esc(state.search)}"/>
+      <input id="searchProj" placeholder="Buscar obra o cliente" value="${esc(state.search)}"/>
     </div>
   `));
-  wrap.appendChild(el(`<div class="section-label">Tus proyectos</div>`));
+  wrap.appendChild(el(`<div class="section-label">Sus proyectos</div>`));
   const list = el(`<div class="card-list"></div>`);
-  const filtrados = DATA.proyectos.filter(p => coincideCompleta(p.nombre, state.search) || coincideCompleta(p.cliente, state.search));
-  if(filtrados.length === 0){
-    list.appendChild(el(`<div class="empty-hint">No hay proyectos que coincidan con "${esc(state.search)}".</div>`));
-  }
-  filtrados.forEach(p=>{
-    const card = el(`
-      <div class="proj-card">
-        <div class="row1">
-          <div>
-            <div class="cod">${esc(p.cod)}</div>
-            <h3>${esc(p.nombre)}</h3>
-            <div class="cli">${esc(p.cliente)}</div>
-          </div>
-          <div class="pct-pill">${fmtN(p.avance,0,1)}%</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,Math.max(0,Number(p.avance)||0))}%"></div></div>
-        <div class="row2">
-          <div class="total">${fmt$(p.total)}</div>
-        </div>
-      </div>
-    `);
-    card.addEventListener("click", ()=> go({view:"project", proj:p, projTab:"datos", search:"", cronoTab:"Valorado", periodo:0, highlightItem:null}));
-    list.appendChild(card);
-  });
   wrap.appendChild(list);
 
-  wrap.querySelector("#searchProj").addEventListener("input", (e)=>{ state.search = e.target.value; render(); document.getElementById("searchProj").focus(); document.getElementById("searchProj").selectionStart = document.getElementById("searchProj").value.length; });
-
-  const msg = wrap.querySelector("#importMsg");
-  if(avisoImport){ msg.style.color = avisoImport.ok ? "var(--brand)" : "var(--danger)"; msg.textContent = avisoImport.texto; }
-  // El mensaje se guarda aparte porque al agregar un proyecto la pantalla se vuelve a dibujar.
-  function avisar(texto, ok){ avisoImport = {texto, ok}; render(); }
-  const TAM_MAX = 8 * 1024 * 1024;   // 8 MB: un proyecto normal pesa muy por debajo
-  function agregarProyecto(crudo){
-    const p = normalizarProyecto(crudo);
-    if(!p){ avisar("Ese archivo no tiene la forma de un proyecto de ETR APUS PRO.", false); return; }
-    if(DATA.proyectos.some(x=>x.cod===p.cod)){ avisar(`Ya tenías cargado ${p.cod} — no se volvió a sumar.`, false); return; }
-    DATA.proyectos.push(p);
-    if(guardarProyectoImportado(crudo)) avisar(`"${p.nombre}" se agregó a tu lista (se guardó en este celular).`, true);
-    else avisar(`"${p.nombre}" se agregó, pero no se pudo guardar en este celular (poco espacio). Al cerrar la app tendrás que importarlo otra vez.`, false);
+  function pintar(){
+    list.innerHTML = "";
+    const filtrados = DATA.proyectos.filter(p => coincideTolerante(p.nombre + " " + p.cliente + " " + p.cod, state.search));
+    if(DATA.proyectos.length === 0){
+      list.appendChild(el(`<div class="empty-hint"><b>Todavía no hay obras en este celular.</b><br>Pídale a la oficina el archivo <b>.etrapu</b> de la obra (por WhatsApp o correo), tóquelo para guardarlo y luego use «Importar proyecto».</div>`));
+    } else if(filtrados.length === 0){
+      list.appendChild(el(`<div class="empty-hint">No hay proyectos que coincidan con "${esc(state.search)}".</div>`));
+    }
+    filtrados.forEach(p=>{
+      const vig = cronogramaVigente(p);
+      const card = el(`
+        <div class="proj-card">
+          <div class="row1">
+            <div>
+              <div class="cod">${esc(claveObra(p))}</div>
+              <h3>${esc(p.nombre)}</h3>
+              <div class="cli">${esc(p.cliente)}</div>
+            </div>
+            <button class="del" title="Quitar esta obra del celular" aria-label="Quitar esta obra del celular">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>
+            </button>
+          </div>
+          <div class="row2">
+            <div class="total">${fmt$(p.total)}</div>
+            <div class="etiqueta">${p.generado ? "Recibido de la oficina el " + esc(fmtFechaISO(p.generado)) : ""}</div>
+          </div>
+          ${vig ? `<div class="etiqueta">Cronograma vigente: ${esc(vig.nombre)}</div>` : ``}
+        </div>
+      `);
+      card.addEventListener("click", ()=> go({view:"project", clave:claveObra(p), version:null, figura:null, projTab:"datos", cronoId:null, search:"", cronoTab:"Valorado", periodo:0, highlightItem:null, filtroRub:"todos"}));
+      card.querySelector(".del").addEventListener("click", async (ev)=>{
+        ev.stopPropagation();
+        const si = await dialogo("Quitar esta obra", `¿Quitar «${p.nombre}» de este celular?\n\nSe borran también sus versiones anteriores. Para volver a tenerla, la oficina tiene que mandarle el archivo otra vez.`,
+          [{t:"Sí, quitarla", v:true, clase:"peligro"}, {t:"No, dejarla", v:false}]);
+        if(!si) return;
+        const r = await Almacen.borrar(claveObra(p));
+        if(!r.ok){ state.mensaje = {error:true, texto:r.error}; render(); return; }
+        DATA.proyectos = DATA.proyectos.filter(x => claveObra(x) !== claveObra(p));
+        state.mensaje = {error:false, texto:`«${p.nombre}» se quitó de este celular.`};
+        render();
+      });
+      list.appendChild(card);
+    });
   }
+  pintar();
+  conectarBuscador(wrap.querySelector("#searchProj"), pintar);
+
   wrap.querySelector("#fileImport").addEventListener("change", (e)=>{
     const file = e.target.files && e.target.files[0];
+    e.target.value = "";
     if(!file) return;
-    if(file.size === 0){ avisar("El archivo está vacío. Vuelve a exportarlo desde ETR APUS PRO.", false); return; }
-    if(file.size > TAM_MAX){ avisar("El archivo es demasiado grande para abrirlo en el celular.", false); return; }
+    if(file.size === 0){ msg.style.color = "var(--danger)"; msg.textContent = "El archivo está vacío. Vuelva a exportarlo desde ETR APUS PRO."; return; }
+    if(file.size > TAM_MAX_ARCHIVO){ msg.style.color = "var(--danger)"; msg.textContent = "El archivo es demasiado grande para abrirlo en el celular."; return; }
     const reader = new FileReader();
-    reader.onload = ()=>{
-      let crudo;
-      try { crudo = JSON.parse(String(reader.result).replace(/^\uFEFF/, "").trim() || "null"); }
-      catch(err){ avisar("No se pudo leer ese archivo: está dañado o no es el que genera ETR APUS PRO. Vuelve a exportarlo.", false); return; }
-      try { agregarProyecto(crudo); }
-      catch(err){ avisar("No se pudo agregar ese proyecto. El archivo parece estar incompleto.", false); }
-    };
-    reader.onerror = ()=> avisar("No se pudo abrir el archivo. Inténtalo de nuevo.", false);
+    reader.onload = ()=> importarTexto(String(reader.result), msg).catch(()=>{ msg.style.color = "var(--danger)"; msg.textContent = "No se pudo agregar ese proyecto. El archivo parece estar incompleto."; });
+    reader.onerror = ()=>{ msg.style.color = "var(--danger)"; msg.textContent = "No se pudo abrir el archivo."; };
     reader.readAsText(file);
   });
-  wrap.querySelector("#btnEjemplo").addEventListener("click", ()=> agregarProyecto(JSON.parse(JSON.stringify(PROYECTO_EJEMPLO_IMPORT))));
 
+  wrap.appendChild(el(`<div class="pie-version"><span class="red">${textoRed()}</span><br>ETR Visor ${esc(VERSION_VISOR)} · paquetes de obra formato ${FORMATO_ACTUAL} (y los anteriores)</div>`));
   return wrap;
 }
 
+// Importa el texto de un archivo .etrapu: lo lee, decide (agregar / reemplazar / ya lo tenía / es más viejo), pregunta si hace falta y lo guarda.
+async function importarTexto(texto, msg){
+  const mostrar = (error, t) => { msg.style.color = error ? "var(--danger)" : "var(--brand)"; msg.textContent = t; };
+  const r = prepararImportacion(texto, DATA.proyectos);
+  if(!r.ok){ mostrar(true, r.error); return; }
+  const { nuevo, decision } = r;
+  const ya = decision.existente;
+  if(decision.accion === "igual"){ mostrar(true, `Ya tenía cargada esta misma versión de «${nuevo.nombre}» (${fmtFechaISO(nuevo.generado)}): no se volvió a sumar.`); return; }
+  if(decision.accion === "mas_viejo"){
+    const si = await dialogo("Este archivo es MÁS VIEJO",
+      `Ya tiene «${ya.nombre}» recibida de la oficina el ${fmtFechaISO(ya.generado)}.\nEste archivo es del ${fmtFechaISO(nuevo.generado)}, o sea, anterior.\n\n¿Cargarlo de todos modos? Pasaría a ser la versión actual y la que tiene ahora quedaría guardada como anterior.`,
+      [{t:"Cancelar", v:false}, {t:"Cargarlo de todos modos", v:true, clase:"peligro"}]);
+    if(!si) return;
+  } else if(decision.accion === "reemplazar"){
+    const si = await dialogo("Esta obra ya está en el celular",
+      `«${ya.nombre}» ya estaba (versión del ${fmtFechaISO(ya.generado)}).\nLlegó una versión nueva, del ${fmtFechaISO(nuevo.generado)}.\n\nSe pone la nueva en su lugar y la anterior queda guardada en «Versiones anteriores» de la obra.`,
+      [{t:"Reemplazar por la nueva", v:true, clase:"principal"}, {t:"Cancelar", v:false}]);
+    if(!si) return;
+  }
+  const lista = aplicarImportacion(DATA.proyectos, nuevo, decision);
+  const g = await Almacen.guardar(nuevo);
+  if(!g.ok){ mostrar(true, g.error); return; }
+  DATA.proyectos = lista;
+  const extra = nuevo.avisos.length ? " " + nuevo.avisos.join(" ") : "";
+  state.mensaje = { error:false, texto: decision.accion === "agregar" ? `«${nuevo.nombre}» se agregó a su lista (se guardó en este celular).` + extra : `«${nuevo.nombre}» se actualizó con la versión nueva; la anterior quedó guardada.` + extra };
+  render();
+}
+
+// ---------------------------------------------------------------- UNA OBRA
 function renderProject(){
   const wrap = el(`<div></div>`);
-  const tabs = el(`
-    <div class="tabs">
-      <button data-t="datos">Datos</button>
-      <button data-t="presupuesto">Presupuesto</button>
-      <button data-t="cronograma">Cronograma</button>
-    </div>
-  `);
-  tabs.querySelectorAll("button").forEach(b=>{
-    if(b.dataset.t === state.projTab) b.classList.add("active");
-    b.addEventListener("click", ()=>{ state.projTab = b.dataset.t; state.search=""; render(); });
+  const base = proyectoBase();
+  const p = proyectoActual();
+  const s = seccionesDe(p);
+  const sBase = seccionesDe(base);
+  const mods = (window.ETRVisor && window.ETRVisor.modulos) || [];
+
+  // 📜 mirando una versión anterior
+  if(state.version != null){
+    const b = el(`<div class="banner viejo"><b>VERSIÓN ANTERIOR</b> — recibida de la oficina el ${esc(fmtFechaISO(p.generado))}. Ya no es la que vale.<br><button>Volver a la versión actual</button></div>`);
+    b.querySelector("button").addEventListener("click", ()=>{ state.version = null; render(); });
+    wrap.appendChild(b);
+  }
+
+  // 🧩 el complementario y el costo + % viajan dentro del paquete: se cambia entre ellos con estas fichas
+  if(state.version == null && (sBase.complementario || sBase.costoMas)){
+    const fichas = el(`<div class="chiprow"></div>`);
+    [[null,"Contrato"], ["complementario","Complementario"], ["costoMas","Costo + %"]].forEach(([k, t])=>{
+      if(k && !(k === "complementario" ? sBase.complementario : sBase.costoMas)) return;
+      const c = el(`<div class="chip">${esc(t)}</div>`);
+      if((state.figura || null) === k) c.classList.add("active");
+      c.addEventListener("click", ()=>{ state.figura = k; state.cronoId = null; state.cronoTab = "Valorado"; state.search = ""; state.tope = 0; render(); });
+      fichas.appendChild(c);
+    });
+    wrap.appendChild(fichas);
+  }
+
+  const tabs = el(`<div class="tabs"></div>`);
+  const lista = [["datos","Datos"]];
+  if(s.presupuesto) lista.push(["presupuesto","Presupuesto"]);
+  if(s.cronograma || s.recursos) lista.push(["cronograma","Cronograma"]);
+  mods.forEach(m => lista.push(["mod:" + m.id, m.titulo || m.id]));
+  if(!lista.some(([t]) => t === state.projTab)) state.projTab = "datos";
+  lista.forEach(([t, txt])=>{
+    const b = el(`<button data-t="${esc(t)}">${esc(txt)}</button>`);
+    if(t === state.projTab) b.classList.add("active");
+    b.addEventListener("click", ()=>{ state.projTab = t; state.search = ""; state.tope = 0; render(); });
+    tabs.appendChild(b);
   });
   wrap.appendChild(tabs);
+
+  { const vigI = cronogramaVigente(p);
+    wrap.appendChild(el(`<div class="info-paquete">${state.version != null ? "<b>Versión anterior</b> · " : "Versión actual · "}paquete del ${p.generado ? esc(fmtFechaISO(p.generado)) : "—"}${vigI ? " · cronograma vigente: " + esc(vigI.nombre) : ""} · <span class="red">${textoRed()}</span></div>`)); }
+  (p.avisos || []).forEach(a => wrap.appendChild(el(`<div class="banner aviso">${esc(a)}</div>`)));
 
   if(state.projTab === "datos"){
     wrap.appendChild(renderDatos());
   } else if(state.projTab === "presupuesto"){
-    wrap.appendChild(el(`
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="searchRub" placeholder="Buscar rubro o código..." value="${esc(state.search)}"/>
-      </div>
-    `));
-    const list = el(`<div class="card-list"></div>`);
-    const rubros = state.proj.rubros.filter(r => coincideCompleta(r.desc, state.search) || coincideCompleta(r.cod, state.search));
-    rubros.forEach(r=>{
+    wrap.appendChild(renderPresupuesto());
+  } else if(state.projTab === "cronograma"){
+    wrap.appendChild(renderCronograma());
+  } else if(state.projTab.startsWith("mod:")){
+    const m = mods.find(x => "mod:" + x.id === state.projTab);
+    const cont = el(`<div></div>`);
+    wrap.appendChild(cont);
+    try { m.render(cont, contextoModulo()); }
+    catch(e){ cont.appendChild(el(`<div class="banner viejo">No se pudo abrir «${esc(m.titulo || m.id)}»: ${esc(e && e.message)}</div>`)); }
+  }
+  return wrap;
+}
+
+function renderPresupuesto(){
+  const wrap = el(`<div></div>`);
+  const p = proyectoActual();
+  const clave = state.clave, marcas = marcasDe(clave);
+  const filtro = state.filtroRub || "todos";
+  wrap.appendChild(el(`
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchRub" placeholder="Buscar rubro o código" value="${esc(state.search)}" autocomplete="off"/>
+    </div>
+  `));
+  const barra = el(`<div class="filtros"></div>`);
+  [["todos","Todos"],["fav","★ Favoritos"],["rec","Recientes"]].forEach(([v, t]) => {
+    const c = el(`<div class="chip">${esc(t)}</div>`); if(v === filtro) c.classList.add("active");
+    c.addEventListener("click", () => { state.filtroRub = v; state.tope = 0; render(); });
+    barra.appendChild(c);
+  });
+  wrap.appendChild(barra);
+  const list = el(`<div class="card-list"></div>`);
+  wrap.appendChild(list);
+  const conCrono = seccionesDe(p).cronograma;
+  function pintar(){
+    list.innerHTML = "";
+    const tope = state.tope || FILAS_POR_PAGINA;
+    let mostradas = 0, restantes = 0;
+    let orden = p.rubros.map((r, i) => i);
+    if(filtro === "rec") orden = marcas.rec.map(l => p.rubros.findIndex(r => claveRubro(r) === l)).filter(i => i >= 0);
+    orden.forEach(i => {
+      const r = p.rubros[i], llave = claveRubro(r);
+      if(filtro === "fav" && marcas.fav.indexOf(llave) < 0) return;
+      if(!coincideTolerante(r.item + " " + r.cod + " " + r.desc, state.search)) return;
+      if(mostradas >= tope){ restantes++; return; }
+      mostradas++;
+      const esFav = marcas.fav.indexOf(llave) >= 0;
       const row = el(`
         <div class="rubro-row">
           <div class="rubro-row-inner">
@@ -854,48 +1361,57 @@ function renderProject(){
               <div class="desc">${esc(r.desc)}</div>
               <div class="meta">${esc(r.cod)} &middot; ${fmtNum(r.cant)} ${esc(r.unidad)} &times; ${fmt$(r.pu)}</div>
             </div>
-            <div class="end">
-              <div class="total">${fmt$(r.cant * r.pu)}</div>
-            </div>
-            <button class="jump" title="Ver en el Cronograma">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            </button>
-            <div class="chev">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            <div class="pie-r">
+              <div class="end"><div class="etq">Total</div><div class="total">${fmt$(r.cant * r.pu)}</div></div>
+              <button class="fav${esFav ? " on" : ""}" aria-label="${esFav ? "Quitar de favoritos" : "Marcar como favorito"}" aria-pressed="${esFav}">${esFav ? "★" : "☆"}</button>
+              ${conCrono ? `<button class="jump" title="Ver en el Cronograma" aria-label="Ver en el cronograma">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              </button>` : ``}
             </div>
           </div>
         </div>
       `);
-      row.querySelector(".jump").addEventListener("click", (ev)=>{
+      row.querySelector(".fav").addEventListener("click", async (ev) => {
         ev.stopPropagation();
-        go({view:"project", projTab:"cronograma", cronoTab:"Valorado", highlightItem:r.item});
+        const guardado = alternarFavorito(clave, llave);   // la marca cambia al instante; el guardado en el celular sigue por detrás
+        if(filtro === "fav") pintar(); else { const bt = ev.currentTarget, on = marcas.fav.indexOf(llave) >= 0; bt.classList.toggle("on", on); bt.textContent = on ? "★" : "☆"; bt.setAttribute("aria-pressed", String(on)); }
+        await guardado;
       });
-      row.addEventListener("click", ()=> go({view:"apu", rubro:r}));
+      const j = row.querySelector(".jump");
+      if(j) j.addEventListener("click", (ev)=>{
+        ev.stopPropagation();
+        go({projTab:"cronograma", cronoTab:"Valorado", cronoId:null, highlightItem:r.item});
+      });
+      row.addEventListener("click", ()=> { anotarReciente(clave, llave); go({view:"apu", rubroIdx:i}); });
       list.appendChild(row);
     });
-    if(rubros.length === 0) list.appendChild(el(`<div class="empty-hint">${state.search ? `Ningún rubro coincide con "${esc(state.search)}".` : "Este proyecto no trae rubros."}</div>`));
-    wrap.appendChild(list);
-    setTimeout(()=>{
-      const inp = wrap.querySelector("#searchRub");
-      if(inp){ inp.addEventListener("input", (e)=>{ state.search = e.target.value; render(); const i2=document.getElementById("searchRub"); i2.focus(); i2.selectionStart=i2.value.length; }); }
-    });
-  } else {
-    wrap.appendChild(renderCronograma());
+    if(restantes > 0) list.appendChild(botonMas(restantes, tope, pintar));
+    if(mostradas === 0){
+      const msg = p.rubros.length === 0 ? "<b>Este proyecto no trae rubros.</b><br>Pídale a la oficina que vuelva a exportar la obra."
+        : filtro === "fav" && !state.search ? "<b>Todavía no tiene favoritos.</b><br>Toque la estrella ☆ de un rubro para dejarlo aquí: es el atajo para los que el fiscalizador pregunta seguido."
+        : filtro === "rec" && !state.search ? "<b>Todavía no abrió ningún rubro.</b><br>Los últimos que abra aparecerán aquí."
+        : `<b>Ningún rubro coincide con «${esc(state.search)}».</b><br>Pruebe con una sola palabra o con el código.`;
+      list.appendChild(el(`<div class="empty-hint">${msg}</div>`));
+    }
   }
+  pintar();
+  if(!marcas.listo) marcas.alListo = () => { if(state.view === "project" && state.projTab === "presupuesto" && state.clave === clave) pintar(); };
+  conectarBuscador(wrap.querySelector("#searchRub"), pintar);
   return wrap;
 }
 
 function renderDatos(){
-  const d = state.proj.datos;
-  const p = state.proj;
+  const p = proyectoActual();
+  const base = proyectoBase();
+  const d = p.datos;
   const wrap = el(`<div></div>`);
   wrap.appendChild(el(`
     <div class="datos-card">
       <div class="dc-title">Proyecto</div>
       <div class="dl">
         <div class="d"><div class="v">${esc(d.proyecto || p.nombre)}</div></div>
-        <div class="d"><div class="k">Institución contratante</div><div class="v">${esc(d.institucion) || "—"}</div></div>
-        <div class="d"><div class="k">Ubicación</div><div class="v">${esc(d.ubicacion) || "—"}</div></div>
+        <div class="d"><div class="k">Institución contratante</div><div class="v">${esc(d.institucion || "—")}</div></div>
+        <div class="d"><div class="k">Ubicación</div><div class="v">${esc(d.ubicacion || "—")}</div></div>
       </div>
     </div>
   `));
@@ -903,10 +1419,10 @@ function renderDatos(){
     <div class="datos-card">
       <div class="dc-title">Oferente</div>
       <div class="dl">
-        <div class="d"><div class="k">Oferente adjudicado</div><div class="v">${esc(d.oferente) || "—"}</div></div>
+        <div class="d"><div class="k">Oferente adjudicado</div><div class="v">${esc(d.oferente || "—")}</div></div>
         <div class="datos-grid">
-          <div class="d"><div class="k">Firma</div><div class="v">${esc(d.firma) || "—"}</div></div>
-          <div class="d"><div class="k">Cargo / Rol</div><div class="v">${esc(d.cargo) || "—"}</div></div>
+          <div class="d"><div class="k">Firma</div><div class="v">${esc(d.firma || "—")}</div></div>
+          <div class="d"><div class="k">Cargo / Rol</div><div class="v">${esc(d.cargo || "—")}</div></div>
         </div>
         ${d.registroProfesional ? `<div class="d"><div class="k">Registro profesional</div><div class="v">${esc(d.registroProfesional)}</div></div>` : ``}
       </div>
@@ -916,9 +1432,9 @@ function renderDatos(){
     <div class="datos-card">
       <div class="dc-title">Ejecución</div>
       <div class="datos-grid">
-        <div class="d"><div class="k">Ciudad</div><div class="v">${esc(d.ciudad) || "—"}</div></div>
-        <div class="d"><div class="k">Fecha</div><div class="v">${esc(d.fecha) || "—"}</div></div>
-        <div class="d"><div class="k">Plazo</div><div class="v">${esc(d.plazo) || "—"}</div></div>
+        <div class="d"><div class="k">Ciudad</div><div class="v">${esc(d.ciudad || "—")}</div></div>
+        <div class="d"><div class="k">Fecha</div><div class="v">${esc(d.fecha || "—")}</div></div>
+        <div class="d"><div class="k">Plazo</div><div class="v">${esc(d.plazo || "—")}</div></div>
         <div class="d"><div class="k">Presupuesto referencial</div><div class="v money">${fmt$(p.total)}</div></div>
       </div>
     </div>
@@ -933,38 +1449,106 @@ function renderDatos(){
       ${d.nota ? `<div class="dl" style="margin-top:11px;"><div class="d"><div class="k">Nota</div><div class="v">${esc(d.nota)}</div></div></div>` : ``}
     </div>
   `));
+
+  // 🏷️ Lo que trae el paquete (la etiqueta) y las versiones anteriores de esta obra
+  const ver = state.version != null ? p : base;
+  const s = seccionesDe(ver);
+  const trae = Object.keys(ETIQUETAS_SECCION).filter(k => s[k]).map(k => ETIQUETAS_SECCION[k]);
+  const vig = cronogramaVigente(ver);
+  wrap.appendChild(el(`
+    <div class="datos-card">
+      <div class="dc-title">Este paquete</div>
+      <div class="dl">
+        <div class="d"><div class="k">Recibido de la oficina</div><div class="v">${ver.generado ? esc(fmtFechaISO(ver.generado)) : "—"}${ver.manifiesto ? "" : " · paquete de formato anterior"}</div></div>
+        <div class="d"><div class="k">Trae</div><div class="v">${esc(trae.join(" · "))}</div></div>
+        ${vig ? `<div class="d"><div class="k">Cronograma vigente</div><div class="v">${esc(resumenCronograma(vig))}</div></div>` : ``}
+      </div>
+    </div>
+  `));
+  const vers = state.version == null ? lista0(base._versiones) : [];
+  if(vers.length){
+    const card = el(`<div class="datos-card"><div class="dc-title">Versiones anteriores de esta obra</div></div>`);
+    vers.forEach((v, i)=>{
+      const fila = el(`<div class="vers-row"><div>Recibida el ${esc(fmtFechaISO(v.generado))}<br><span style="color:var(--ink-dim); font-size:11.5px;">${fmt$(v.total)}</span></div><button class="btn-mini sec">Ver</button></div>`);
+      fila.querySelector("button").addEventListener("click", ()=> go({version:i, figura:null, projTab:"datos", cronoId:null}));
+      card.appendChild(fila);
+    });
+    wrap.appendChild(card);
+  }
   return wrap;
 }
+function lista0(x){ return Array.isArray(x) ? x : []; }
 
+// ---------------------------------------------------------------- CRONOGRAMA (el vigente primero; los anteriores marcados «ya no vale»)
 function renderCronograma(){
   const wrap = el(`<div></div>`);
-  const p = state.proj;
-  const tiposDisponibles = ["Valorado", ...Object.keys(p.recursos)];
+  const p = proyectoActual();
+  const s = seccionesDe(p);
+  const cronos = p.cronogramas;
+  if(cronos.length === 0){ wrap.appendChild(el(`<div class="empty-hint">Esta obra no trae cronograma.</div>`)); return wrap; }
+  const vig = cronogramaVigente(p), mos = cronogramaMostrado(p);
+  const sel = cronos.find(c => c.id === state.cronoId) || mos;
+  const esElMostrado = sel === mos;
+
+  // fichas de cronogramas (si hay más de uno)
+  if(cronos.length > 1){
+    wrap.appendChild(el(`<div class="section-label" style="margin-top:0">Cronogramas de la obra</div>`));
+    const fichas = el(`<div class="chiprow"></div>`);
+    cronos.forEach(c => {
+      const ch = el(`<div class="chip">${c.vigente ? `<span class="star">★</span>` : ``}${esc(c.nombre)}</div>`);
+      if(c === sel) ch.classList.add("active");
+      ch.addEventListener("click", ()=>{ state.cronoId = c.id; state.cronoTab = "Valorado"; state.periodo = 0; state.search = ""; state.tope = 0; render(); });
+      fichas.appendChild(ch);
+    });
+    wrap.appendChild(fichas);
+  }
+
+  // el aviso de cuál vale
+  const rango = sel.fechas.length ? ` Del ${fmtFechaISO(sel.fechas[0].desde)} al ${fmtFechaISO(sel.fechas[sel.fechas.length - 1].hasta)}.` : "";
+  const plazo = sel.plazoDias ? ` Plazo: ${sel.plazoDias} días.` : "";
+  if(sel === vig){
+    wrap.appendChild(el(`<div class="banner vigente"><b>✔ VIGENTE</b> — ${esc(sel.nombre)}.${esc(plazo)}${esc(rango)}${sel.motivo ? `<br>${esc(sel.motivo)}` : ``}</div>`));
+  } else {
+    const b = el(`<div class="banner viejo"><b>⛔ YA NO VALE</b> — ${esc(sel.nombre)}.${vig ? `<br>Vale: «${esc(vig.nombre)}».` : ``}${esc(rango)}<br><button>Ver el vigente</button></div>`);
+    const btn = b.querySelector("button");
+    if(vig) btn.addEventListener("click", ()=>{ state.cronoId = vig.id; state.cronoTab = "Valorado"; render(); }); else btn.remove();
+    wrap.appendChild(b);
+  }
+
+  // Valorado + recursos (los recursos solo vienen para el cronograma que eligió la oficina)
+  const tipos = ["Valorado", "Barras"].concat(esElMostrado && s.recursos ? Object.keys(p.recursos) : []);
+  if(!tipos.includes(state.cronoTab)) state.cronoTab = "Valorado";
   const chips = el(`<div class="chiprow"></div>`);
-  tiposDisponibles.forEach(t=>{
+  tipos.forEach(t=>{
     const c = el(`<div class="chip">${esc(t)}</div>`);
     if(t === state.cronoTab) c.classList.add("active");
-    c.addEventListener("click", ()=>{ state.cronoTab = t; state.periodo = 0; state.search=""; render(); });
+    c.addEventListener("click", ()=>{ state.cronoTab = t; state.periodo = 0; state.search = ""; render(); });
     chips.appendChild(c);
   });
   wrap.appendChild(chips);
+  if(state.cronoTab === "Valorado" || state.cronoTab === "Barras") wrap.appendChild(tarjetaHoy(p, sel));
+  if(!esElMostrado && s.recursos)
+    wrap.appendChild(el(`<div class="banner aviso">Los materiales, la mano de obra, el equipo y el transporte por periodo solo vienen calculados para «${esc(mos.nombre)}», el cronograma que eligió la oficina. Toque esa ficha para verlos.</div>`));
 
+  if(state.cronoTab === "Barras"){ wrap.appendChild(renderGantt(p, sel)); return wrap; }
   wrap.appendChild(el(`
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="searchCrono" placeholder="Buscar rubro o insumo (palabra completa)..." value="${esc(state.search)}"/>
+      <input id="searchCrono" placeholder="Buscar rubro o insumo" autocomplete="off" value="${esc(state.search)}"/>
     </div>
   `));
+  const zona = el(`<div></div>`);
+  wrap.appendChild(zona);
 
   if(state.cronoTab === "Valorado"){
-    wrap.appendChild(renderValoradoTabla());
-    setTimeout(()=>{
-      const inp = wrap.querySelector("#searchCrono");
-      if(inp){ inp.addEventListener("input", (e)=>{ state.search = e.target.value; render(); const i2=document.getElementById("searchCrono"); i2.focus(); i2.selectionStart=i2.value.length; }); }
-    });
+    const pintar = ()=>{ zona.innerHTML = ""; zona.appendChild(renderValoradoTabla(sel)); };
+    pintar();
+    conectarBuscador(wrap.querySelector("#searchCrono"), pintar);
     return wrap;
   }
 
+  const n = p.cronoPeriodos.length;
+  if(state.periodo >= n) state.periodo = 0;
   const chipsPeriodo = el(`<div class="chiprow"></div>`);
   p.cronoPeriodos.forEach((per, i)=>{
     const c = el(`<div class="chip">${esc(per)}</div>`);
@@ -972,73 +1556,106 @@ function renderCronograma(){
     c.addEventListener("click", ()=>{ state.periodo = i; render(); });
     chipsPeriodo.appendChild(c);
   });
-  wrap.appendChild(chipsPeriodo);
+  wrap.insertBefore(chipsPeriodo, zona);
 
-  const items = (p.recursos[state.cronoTab] || []).filter(it => coincideCompleta(it.nm, state.search));
-  const totalPeriodo = items.reduce((s,it)=> s + (it.cantPeriodo[state.periodo]||0)*it.precio, 0);
-
-  wrap.appendChild(el(`
-    <div class="period-summary" style="margin-bottom:12px;">
-      <div class="ps-head" style="margin:0;">
-        <h3>Se necesita en ${esc(String(p.cronoPeriodos[state.periodo] || "").toLowerCase())}</h3>
-        <div class="ps-money">${fmt$(totalPeriodo)}</div>
+  function pintarRec(){
+    zona.innerHTML = "";
+    const items = (p.recursos[state.cronoTab] || []).filter(it => coincideTolerante(it.nm, state.search));
+    const totalPeriodo = items.reduce((acc, it)=> acc + num(it.cantPeriodo[state.periodo]) * it.precio, 0);
+    zona.appendChild(el(`
+      <div class="period-summary" style="margin-bottom:12px;">
+        <div class="ps-head" style="margin:0;">
+          <h3>Se necesita en ${esc((p.cronoPeriodos[state.periodo] || "").toLowerCase())}</h3>
+          <div class="ps-money">${fmt$(totalPeriodo)}</div>
+        </div>
       </div>
-    </div>
-  `));
-
-  function conectarBuscador(){
-    const inp = wrap.querySelector("#searchCrono");
-    if(inp){ inp.addEventListener("input", (e)=>{ state.search = e.target.value; render(); const i2=document.getElementById("searchCrono"); i2.focus(); i2.selectionStart=i2.value.length; }); }
-  }
-
-  if(items.length === 0){
-    wrap.appendChild(el(`<div class="empty-hint">${state.search ? `Ningún insumo coincide con "${esc(state.search)}".` : "Sin datos para este periodo."}</div>`));
-    setTimeout(conectarBuscador);
-    return wrap;
-  }
-
-  const tableWrap = el(`<div class="table-wrap"></div>`);
-  const table = el(`
-    <table class="datos">
-      <thead><tr><th>Descripción</th><th>Unidad</th><th>Cantidad</th><th>P. Unit.</th><th>Total</th></tr></thead>
-      <tbody></tbody>
-      <tfoot><tr><td>Total ${esc(state.cronoTab.toLowerCase())}</td><td colspan="3"></td><td>${fmt$(totalPeriodo)}</td></tr></tfoot>
-    </table>
-  `);
-  const tbody = table.querySelector("tbody");
-  items.forEach(it=>{
-    const cant = it.cantPeriodo[state.periodo] || 0;
-    tbody.appendChild(el(`
-      <tr>
-        <td>${esc(it.nm)}</td>
-        <td class="unid">${esc(it.unid)}</td>
-        <td class="num">${fmtNum(cant)}</td>
-        <td class="num">${fmt$(it.precio)}</td>
-        <td class="num sub">${fmt$(cant*it.precio)}</td>
-      </tr>
     `));
-  });
-  tableWrap.appendChild(table);
-  wrap.appendChild(tableWrap);
-  setTimeout(conectarBuscador);
+    if(items.length === 0){
+      zona.appendChild(el(`<div class="empty-hint">${state.search ? `Ningún insumo coincide con "${esc(state.search)}".` : "Sin datos para este periodo."}</div>`));
+      return;
+    }
+    const tableWrap = el(`<div class="table-wrap"></div>`);
+    const table = el(`
+      <table class="datos">
+        <thead><tr><th>Descripción</th><th>Unidad</th><th>Cantidad</th><th>P. Unit.</th><th>Total</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td>Total ${esc(state.cronoTab.toLowerCase())}</td><td colspan="3"></td><td>${fmt$(totalPeriodo)}</td></tr></tfoot>
+      </table>
+    `);
+    const tbody = table.querySelector("tbody");
+    items.forEach(it=>{
+      const cant = num(it.cantPeriodo[state.periodo]);
+      tbody.appendChild(el(`
+        <tr>
+          <td>${esc(it.nm)}</td>
+          <td class="unid">${esc(it.unid)}</td>
+          <td class="num">${fmtNum(cant)}</td>
+          <td class="num">${fmt$(it.precio)}</td>
+          <td class="num sub">${fmt$(cant*it.precio)}</td>
+        </tr>
+      `));
+    });
+    tableWrap.appendChild(table);
+    zona.appendChild(tableWrap);
+  }
+  pintarRec();
+  conectarBuscador(wrap.querySelector("#searchCrono"), pintarRec);
   return wrap;
 }
 
-function renderValoradoTabla(){
-  const p = state.proj;
-  const n = p.cronoPeriodos.length;
-  const rubros = p.rubros.filter(r => coincideCompleta(r.desc, state.search) || coincideCompleta(r.cod, state.search));
+// «¿Vamos atrasados?»: lo que el cronograma PREVÉ para hoy (fecha del teléfono). El avance real de la obra no viaja en el paquete: se compara con lo ejecutado.
+function tarjetaHoy(p, crono){
+  const hoy = fechaISODe(new Date());
+  const a = avancePrevisto(p, crono, hoy), hoyTxt = fmtFechaISO(hoy);
+  let html;
+  if(a.estado === "sin_fechas") html = `Hoy es <b>${hoyTxt}</b>. Este cronograma no trae fechas, así que no se puede decir cuánto debería llevarse a hoy. Los cronogramas de línea base sí las traen.`;
+  else if(a.estado === "sin_programa") html = `Este cronograma no tiene porcentajes programados.`;
+  else if(a.estado === "antes") html = `Hoy es <b>${hoyTxt}</b>. La obra empieza el <b>${fmtFechaISO(a.inicio)}</b> (faltan ${a.dias} días): a hoy lo previsto es <b>0%</b>.`;
+  else if(a.estado === "despues") html = `Hoy es <b>${hoyTxt}</b>. El plazo de este cronograma terminó el <b>${fmtFechaISO(a.fin)}</b>: lo previsto era el <b>100%</b> (${fmt$(a.programado)}).`;
+  else html = `Hoy es <b>${hoyTxt}</b> (día ${a.diasTranscurridos} de ${a.diasTotal}, ${esc(crono.periodos[a.periodo - 1] || "")}). Según este cronograma debería llevarse el <b>${fmtN(a.pct, 1, 1)}%</b> de la obra: ${fmt$(a.monto)} de ${fmt$(a.programado)}.`;
+  const barra = (a.estado === "en_curso" || a.estado === "despues") ? `<div class="barra"><i style="width:${Math.max(0, Math.min(100, a.pct))}%"></i></div>` : "";
+  const pie = (a.estado === "en_curso" || a.estado === "antes" || a.estado === "despues") ? `<div style="font-size:12px; color:var(--ink-dim); margin-top:6px;">Compare con lo ejecutado en obra. El avance real no viaja en este archivo.</div>` : "";
+  return el(`<div class="hoy-card" role="status"><b>¿Vamos atrasados?</b><br>${html}${barra}${pie}</div>`);
+}
+
+// Barras por capítulo (el capítulo es el número antes del punto del ítem: 1, 1.1, 1.2 → capítulo 1)
+function renderGantt(p, crono){
+  const caps = ganttPorCapitulo(p, crono), n = crono.periodos.length;
+  const caja = el(`<div class="gantt"></div>`);
+  if(!caps.length || n === 0){ caja.appendChild(el(`<div class="empty-hint">Este cronograma no trae periodos.</div>`)); return caja; }
+  const hoy = avancePrevisto(p, crono, fechaISODe(new Date()));
+  const cols = `repeat(${n}, minmax(26px, 1fr))`;
+  const cab = el(`<div class="fila" style="grid-template-columns:${cols}"></div>`);
+  crono.periodos.forEach((per, i) => cab.appendChild(el(`<div class="cab">${esc(String(per).replace(/^\D+\s*/, ""))}</div>`)));
+  caja.appendChild(cab);
+  caps.forEach(c => {
+    caja.appendChild(el(`<div class="etq">Capítulo ${esc(c.id)} <small>· ${c.rubros} rubro${c.rubros === 1 ? "" : "s"} · ${fmt$(c.monto)}${c.primero >= 0 ? " · " + esc(crono.periodos[c.primero]) + (c.ultimo !== c.primero ? " a " + esc(crono.periodos[c.ultimo]) : "") : " · sin programar"}</small></div>`));
+    const maximo = Math.max.apply(null, c.por.concat([0.0001]));
+    const fila = el(`<div class="fila" style="grid-template-columns:${cols}"></div>`);
+    c.por.forEach((v, k) => { const celda = el(`<div class="celda${v > 0 ? " on" : ""}" title="${esc(crono.periodos[k])}: ${fmt$(v)}"></div>`); if(v > 0) celda.style.opacity = String(0.35 + 0.65 * v / maximo); fila.appendChild(celda); });
+    if(hoy.estado === "en_curso"){ const m = el(`<div class="hoy" title="Hoy"></div>`); m.style.left = ((hoy.periodo - 1 + hoy.fraccion) / n * 100) + "%"; fila.appendChild(m); }
+    caja.appendChild(fila);
+  });
+  caja.appendChild(el(`<div style="font-size:11.5px; color:var(--ink-dim); margin-top:4px;">Cada cuadro es un periodo; más oscuro = más plata programada. ${hoy.estado === "en_curso" ? "La raya roja es hoy." : ""}</div>`));
+  return caja;
+}
+
+function etiquetaCorta(f){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f || ""); return m ? `${m[3]}/${m[2]}` : ""; }
+
+function renderValoradoTabla(crono){
+  const p = proyectoActual();
+  const n = crono.periodos.length;
+  const rubros = p.rubros.map((r, i) => ({r, i})).filter(({r}) => coincideTolerante(r.item + " " + r.cod + " " + r.desc, state.search));
 
   const tableWrap = el(`<div class="table-wrap"></div>`);
   const table = el(`<table class="crono"></table>`);
   const thead = el(`<thead><tr></tr></thead>`);
   const trh = thead.querySelector("tr");
-  trh.appendChild(el(`<th>Rubro</th>`));
-  trh.appendChild(el(`<th>Unidad</th>`));
-  trh.appendChild(el(`<th>Cantidad</th>`));
-  trh.appendChild(el(`<th>P. Unit.</th>`));
-  trh.appendChild(el(`<th>Total</th>`));
-  p.cronoPeriodos.forEach(per=> trh.appendChild(el(`<th>${esc(per)}</th>`)));
+  ["Rubro","Unidad","Cantidad","P. Unit.","Total"].forEach(t => trh.appendChild(el(`<th>${t}</th>`)));
+  crono.periodos.forEach((per, i)=>{
+    const f = crono.fechas[i];
+    trh.appendChild(el(`<th>${esc(per)}${f ? `<small>${esc(etiquetaCorta(f.desde))} – ${esc(etiquetaCorta(f.hasta))}</small>` : ``}</th>`));
+  });
   table.appendChild(thead);
 
   const tbody = el(`<tbody></tbody>`);
@@ -1047,7 +1664,11 @@ function renderValoradoTabla(){
   if(rubros.length === 0){
     tbody.appendChild(el(`<tr><td colspan="${5+n}" style="text-align:center; color:var(--ink-dim);">Ningún rubro coincide con "${esc(state.search)}".</td></tr>`));
   }
-  rubros.forEach(r=>{
+  const tope = state.tope || FILAS_POR_PAGINA;
+  rubros.forEach(({r, i}, orden)=>{
+    const pcts = pctDe(p, crono, i);
+    for(let k=0;k<n;k++) totalesPeriodo[k] += r.cant*r.pu*(pcts[k]/100);   // los totales del periodo cuentan TODOS los rubros, se vean o no
+    if(orden >= tope) return;
     const tr = el(`<tr></tr>`);
     if(state.highlightItem && r.item === state.highlightItem){ tr.classList.add("row-hl"); filaResaltada = tr; }
     tr.appendChild(el(`<td title="${esc(r.desc)}">${esc(r.item)}. ${esc(r.desc)}</td>`));
@@ -1055,14 +1676,17 @@ function renderValoradoTabla(){
     tr.appendChild(el(`<td class="pct">${fmtNum(r.cant)}</td>`));
     tr.appendChild(el(`<td class="pct">${fmt$(r.pu)}</td>`));
     tr.appendChild(el(`<td class="pct">${fmt$(r.cant*r.pu)}</td>`));
-    const crono = r.crono;
-    for(let i=0;i<n;i++){
-      const pct = crono[i]||0;
-      totalesPeriodo[i] += r.cant*r.pu*(pct/100);
+    for(let k=0;k<n;k++){
+      const pct = pcts[k];
       tr.appendChild(el(`<td class="pct${pct===0?' z':''}">${pct===0?'—':fmtN(pct,0,2)+'%'}</td>`));
     }
     tbody.appendChild(tr);
   });
+  if(rubros.length > tope){
+    const tr = el(`<tr><td colspan="${5+n}" style="text-align:center;"></td></tr>`);
+    tr.querySelector("td").appendChild(botonMas(rubros.length - tope, tope, ()=>{ const z = tableWrap.parentNode; if(z){ z.innerHTML = ""; z.appendChild(renderValoradoTabla(crono)); } }));
+    tbody.appendChild(tr);
+  }
   table.appendChild(tbody);
 
   const tfoot = el(`<tfoot><tr></tr></tfoot>`);
@@ -1073,14 +1697,18 @@ function renderValoradoTabla(){
 
   tableWrap.appendChild(table);
   if(filaResaltada){
-    setTimeout(()=> filaResaltada.scrollIntoView({block:"center", inline:"center", behavior:"smooth"}), 60);
+    const f = filaResaltada; state.highlightItem = null;
+    setTimeout(()=> f.scrollIntoView({block:"center", inline:"center", behavior:"smooth"}), 60);
   }
   return tableWrap;
 }
 
+// ---------------------------------------------------------------- APU
 function renderApu(){
-  const r = state.rubro;
+  const p = proyectoActual();
+  const r = p.rubros[state.rubroIdx];
   const wrap = el(`<div></div>`);
+  if(!r){ wrap.appendChild(el(`<div class="empty-hint">No se encontró ese rubro.</div>`)); return wrap; }
   const total = r.cant * r.pu;
   wrap.appendChild(el(`
     <div class="apu-head">
@@ -1095,15 +1723,37 @@ function renderApu(){
     </div>
   `));
 
-  if(!r.apu){
-    wrap.appendChild(el(`<div class="empty-hint">Este rubro no trae el desglose del análisis de precios.</div>`));
+  const acciones = el(`<div class="apu-acc"><button class="btn-mini" id="btnCompRubro">Compartir rubro</button><button class="btn-mini sec" id="btnCompApu">Compartir con su análisis</button></div>`);
+  acciones.querySelector("#btnCompRubro").addEventListener("click", () => compartirTexto(textoRubro(p, r)));
+  acciones.querySelector("#btnCompApu").addEventListener("click", () => compartirTexto(textoApu(p, r)));
+  wrap.appendChild(acciones);
+  if(!r.apu || !r.apu.grupos.length){
+    wrap.appendChild(el(`<div class="empty-hint"><b>Este rubro no trae su análisis de precios.</b><br>Puede ser un rubro sin receta. Pídale a la oficina el análisis si lo necesita.</div>`));
     return wrap;
   }
+  const colorTile = { "Materiales":"#D97C2B", "Mano de Obra":"#2B6E5C", "Equipo":"#7A8A82", "Transporte":"#5B7FA0" };
+  const tiles = el(`<div class="apu-tiles"></div>`);
+  resumenApu(r.apu).forEach(g => tiles.appendChild(el(`<div class="apu-tile"><div class="k"><i style="background:${colorTile[g.nombre] || "#888"}"></i>${esc(g.nombre)}</div><div class="v">${fmt$(g.subtotal)}</div><div class="p">${fmtN(g.pct, 0, 1)}% del costo directo · ${g.items} insumo${g.items === 1 ? "" : "s"}</div></div>`)));
+  wrap.appendChild(tiles);
+  wrap.appendChild(el(`<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="searchApu" placeholder="Buscar un insumo de este análisis" value="${esc(state.search)}" autocomplete="off"/></div>`));
+  const zonaApu = el(`<div></div>`);
+  wrap.appendChild(zonaApu);
+  function pintarApu(){ zonaApu.innerHTML = ""; zonaApu.appendChild(cuerpoApu(r)); }
+  pintarApu();
+  conectarBuscador(wrap.querySelector("#searchApu"), pintarApu);
+  return wrap;
+}
+
+function cuerpoApu(r){
+  const wrap = el(`<div></div>`);
 
   const colorGrupo = { "Materiales":"#D97C2B", "Mano de Obra":"#2B6E5C", "Equipo":"#5B6B63", "Transporte":"#6C7A89" };
-  if(!r.apu.grupos.length){ wrap.appendChild(el(`<div class="empty-hint">Este rubro no trae el desglose del análisis de precios.</div>`)); return wrap; }
 
-  r.apu.grupos.forEach(g=>{
+  let visibles = 0;
+  r.apu.grupos.forEach(g0=>{
+    const g = Object.assign({}, g0, { items: g0.items.filter(it => coincideTolerante(it.nm, state.search)) });
+    if(!g.items.length) return;
+    visibles++;
     const grp = el(`
       <div class="grp">
         <div class="grp-title">
@@ -1139,6 +1789,7 @@ function renderApu(){
     grp.appendChild(tableWrap);
     wrap.appendChild(grp);
   });
+  if(!visibles) wrap.appendChild(el(`<div class="empty-hint"><b>Ningún insumo coincide con «${esc(state.search)}».</b><br>Pruebe con una sola palabra.</div>`));
 
   wrap.appendChild(el(`
     <div class="resumen">
@@ -1151,8 +1802,46 @@ function renderApu(){
   return wrap;
 }
 
-cargarProyectosGuardados();
-render();
+// Compartir un texto por WhatsApp (o el menú de compartir del teléfono si existe)
+function compartirTexto(texto){
+  try {
+    if(navigator.share){ navigator.share({ text: texto }).catch(()=>{}); return; }
+  } catch(e){}
+  try { window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank"); } catch(e){}
+}
+
+// ==========================================================================
+// 🔌 PUNTO DE ENGANCHE PARA MÓDULOS EXTERNOS (el libro de obra y los que vengan)
+// Un módulo es un archivo aparte (libro_obra.js / libro_obra.css) que, al cargarse, hace:
+//     ETRVisor.registrarModulo({ id:"libro", titulo:"Libro de obra", render(contenedor, ctx){ ... } });
+// y entonces la obra abierta muestra una pestaña con ese título. Si el archivo no existe, la pestaña no sale y todo sigue igual.
+// ctx = { proyecto, claveObra, esc, fmt$, fmtNum, el, dialogo, guardar(clave, valor), leer(clave) }  (guardar/leer = un almacén propio del módulo)
+// ==========================================================================
+function contextoModulo(){
+  const p = proyectoActual();
+  return { proyecto: p, claveObra: state.clave, esc, fmt$, fmtNum, el, dialogo,
+    guardar: (k, v) => Almacen.kvGuardar("mod:" + k, v), leer: k => Almacen.kvLeer("mod:" + k) };
+}
+window.ETRVisor = {
+  version: VERSION_VISOR, formato: FORMATO_ACTUAL, modulos: [],
+  registrarModulo(m){
+    if(!m || !m.id || typeof m.render !== "function") return false;
+    this.modulos = this.modulos.filter(x => x.id !== m.id).concat([m]);
+    if(DATA.cargado && state.view === "project") render();
+    return true;
+  },
+  obraAbierta(){ return proyectoActual(); },
+};
+
+// ==========================================================================
+// ARRANQUE
+// ==========================================================================
+(async function arrancar(){
+  try { await Almacen.iniciar(); DATA.proyectos = await Almacen.todos(); }
+  catch(e){ DATA.proyectos = []; }
+  DATA.cargado = true;
+  render();
+})();
 
 // 💡 Registra el service worker (lo que permite instalarse como app y funcionar sin internet).
 // Si el navegador no lo soporta o algo falla, la app sigue funcionando igual, solo sin esa parte.
@@ -1163,5 +1852,8 @@ if ("serviceWorker" in navigator && location.hostname !== "appassets.androidplat
   });
 }
 </script>
+<!-- Módulo externo del libro de obra (otro archivo, lo conecta otro trabajo): si no existe, la página sigue igual. Se registra con ETRVisor.registrarModulo(...) -->
+<script src="libro_obra.js" onerror="this.remove()"></script>
+<script src="libro_obra_enganche.js" onerror="this.remove()"></script>
 </body>
 </html>

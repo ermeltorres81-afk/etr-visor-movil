@@ -1,0 +1,63 @@
+/* Estilos del LIBRO DE OBRA del ETR Visor movil. Usa las mismas variables de color del visor (--bg, --surface, --ink, --line, --brand...);
+   si la pagina que lo carga no las define, se usan los valores de aqui. */
+.lo-raiz{ --lo-bg:var(--bg,#F3F1EC); --lo-sf:var(--surface,#fff); --lo-ink:var(--ink,#1C2521); --lo-dim:var(--ink-dim,#5b6b62); --lo-line:var(--line,#DEDACD);
+  --lo-brand:var(--brand,#2B6E5C); --lo-danger:var(--danger,#B3432E); color:var(--lo-ink); font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:10px; max-width:760px; margin:0 auto; box-sizing:border-box; }
+.lo-raiz *{ box-sizing:border-box; }
+.lo-cabecera{ background:var(--lo-brand); color:#fff; border-radius:10px; padding:10px 14px; margin-bottom:6px; }
+.lo-titulo{ font-weight:700; font-size:18px; }
+.lo-obra{ font-size:13px; opacity:.9; }
+.lo-estado{ font-size:12px; color:var(--lo-dim); text-align:right; margin:2px 4px 6px; }
+.lo-msg{ background:#e8f3ee; border:1px solid var(--lo-brand); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:13px; }
+.lo-msg.lo-malo{ background:#fbe9e5; border-color:var(--lo-danger); }
+.lo-oculto{ display:none !important; }
+.lo-panel{ background:var(--lo-sf); border:1px solid var(--lo-line); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+.lo-panel > summary{ cursor:pointer; font-weight:600; }
+.lo-rejilla{ display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px; }
+@media (min-width:560px){ .lo-rejilla{ grid-template-columns:1fr 1fr; } }
+.lo-campo{ display:block; margin:6px 0; }
+.lo-rotulo{ display:block; font-size:12px; font-weight:600; color:var(--lo-dim); margin-bottom:3px; }
+.lo-entrada{ width:100%; padding:9px 10px; border:1px solid var(--lo-line); border-radius:8px; background:var(--lo-sf); color:var(--lo-ink); font:inherit; }
+textarea.lo-entrada{ resize:vertical; }
+.lo-fila{ display:flex; gap:8px; align-items:center; }
+.lo-fecha{ flex:1; }
+.lo-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.lo-chip{ border:1px solid var(--lo-line); background:var(--lo-bg); color:var(--lo-ink); border-radius:999px; padding:5px 11px; font:inherit; font-size:13px; }
+.lo-chip.lo-activo{ background:var(--lo-brand); color:#fff; border-color:var(--lo-brand); }
+.lo-nota{ font-size:12px; color:var(--lo-dim); }
+.lo-boton{ border:1px solid var(--lo-line); background:var(--lo-bg); color:var(--lo-ink); border-radius:8px; padding:9px 12px; font:inherit; font-size:14px; margin:3px 4px 3px 0; }
+.lo-boton.lo-primario{ background:var(--lo-brand); color:#fff; border-color:var(--lo-brand); font-weight:600; }
+.lo-boton.lo-peligro{ color:var(--lo-danger); border-color:var(--lo-danger); }
+.lo-boton.lo-chico{ padding:4px 8px; font-size:12px; }
+.lo-fecha-larga{ margin:6px 2px; }
+.lo-fecha-larga::first-letter{ text-transform:uppercase; }
+.lo-lienzo{ display:block; width:100%; height:auto; border:1px solid var(--lo-line); border-radius:8px; background:#fff; touch-action:none; }
+.lo-croquis{ aspect-ratio:800/500; }
+.lo-firma-lienzo{ aspect-ratio:600/220; }
+.lo-barra{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:6px; }
+.lo-color{ width:30px; height:30px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--lo-line); margin-right:4px; padding:0; }
+.lo-firma-bloque{ margin:8px 0 12px; }
+.lo-etiqueta-firma{ font-weight:600; font-size:13px; margin-bottom:3px; }
+.lo-fotos{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
+.lo-foto{ width:calc(50% - 4px); text-align:center; }
+.lo-foto img{ width:100%; height:auto; border-radius:6px; border:1px solid var(--lo-line); display:block; margin-bottom:3px; }
+
+/* ---- Impresion: solo se ve el libro armado (.lo-print-root) ---- */
+.lo-print-root{ display:none; }
+@media print{
+  body.lo-imprimiendo > *:not(.lo-print-root){ display:none !important; }
+  body.lo-imprimiendo .lo-print-root{ display:block !important; font:12px Arial,sans-serif; color:#000; }
+}
+.lo-print-root .lo-pag{ page-break-after:always; }
+.lo-print-root h1{ text-align:center; font-size:18px; margin:0 0 8px; }
+.lo-print-root h2{ font-size:13px; background:#2B6E5C; color:#fff; padding:3px 6px; margin:10px 0 4px; }
+.lo-print-root table{ border-collapse:collapse; width:100%; }
+.lo-print-root th, .lo-print-root td{ border:1px solid #777; padding:3px 6px; text-align:left; vertical-align:top; }
+.lo-print-root th{ background:#e8eeea; width:18%; }
+.lo-print-root .lo-texto{ border:1px solid #777; min-height:90px; padding:6px; white-space:pre-wrap; }
+.lo-print-root .lo-croquis{ border:1px solid #777; min-height:220px; text-align:center; aspect-ratio:auto; }
+.lo-print-root .lo-img-croquis{ max-width:100%; max-height:420px; }
+.lo-print-root .lo-img-foto{ max-width:48%; max-height:260px; margin:2px; }
+.lo-print-root .lo-firmas{ display:flex; gap:24px; margin-top:20px; }
+.lo-print-root .lo-firma{ flex:1; text-align:center; }
+.lo-print-root .lo-img-firma{ max-height:90px; max-width:100%; }
+.lo-print-root .lo-linea{ border-top:1px solid #000; margin-top:20px; padding-top:3px; font-weight:bold; }
