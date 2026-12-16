@@ -1,5 +1,5 @@
-const CACHE = "etr-visor-v7";
-const ARCHIVOS = ["./", "./index.html", "./manifest.json", "./libro_obra.js", "./libro_obra.css", "./libro_obra_enganche.js", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
+const CACHE = "etr-visor-v8";
+const ARCHIVOS = ["./", "./index.html", "./manifest.json", "./libro_obra.js", "./libro_formatos.js", "./libro_obra.css", "./libro_obra_enganche.js", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

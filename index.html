@@ -735,7 +735,7 @@ function textoApu(p, r){
 // ALMACÉN (16-dic) — dónde se guardan las obras en el celular. Antes: localStorage (5 a 10 MB, y si se llenaba fallaba SIN avisar).
 // Ahora: IndexedDB (mucho más grande) y, si el teléfono no la tiene, localStorage; en los dos casos el guardado DICE si falló.
 // ==========================================================================
-const VERSION_VISOR = "1.2";
+const VERSION_VISOR = "1.3";
 const Almacen = (function(){
   let db = null, modo = "ninguno";
   const LS_VIEJO = "etr_proyectos_importados", LS_V2 = "etr_obras_v2";
@@ -1854,6 +1854,7 @@ if ("serviceWorker" in navigator && location.hostname !== "appassets.androidplat
 </script>
 <!-- Módulo externo del libro de obra (otro archivo, lo conecta otro trabajo): si no existe, la página sigue igual. Se registra con ETRVisor.registrarModulo(...) -->
 <script src="libro_obra.js" onerror="this.remove()"></script>
+<script src="libro_formatos.js" onerror="this.remove()"></script>   <!-- formatos de entidad (Aguas Machala, EPAAGUA); sin este archivo solo sale el Formato ETR -->
 <script src="libro_obra_enganche.js" onerror="this.remove()"></script>
 </body>
 </html>

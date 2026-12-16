@@ -34,12 +34,51 @@ textarea.lo-entrada{ resize:vertical; }
 .lo-croquis{ aspect-ratio:800/500; }
 .lo-firma-lienzo{ aspect-ratio:600/220; }
 .lo-barra{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:6px; }
-.lo-color{ width:30px; height:30px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--lo-line); margin-right:4px; padding:0; }
+.lo-color{ width:44px; height:44px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--lo-line); margin-right:4px; padding:0; }
 .lo-firma-bloque{ margin:8px 0 12px; }
 .lo-etiqueta-firma{ font-weight:600; font-size:13px; margin-bottom:3px; }
 .lo-fotos{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
 .lo-foto{ width:calc(50% - 4px); text-align:center; }
 .lo-foto img{ width:100%; height:auto; border-radius:6px; border:1px solid var(--lo-line); display:block; margin-bottom:3px; }
+
+/* ---- Facil de usar en obra: todo lo que se toca mide minimo 44 px ---- */
+.lo-boton, .lo-chip, .lo-chip-op, .lo-step-b{ min-height:44px; }
+.lo-boton{ min-width:44px; }
+.lo-boton.lo-grande{ min-height:48px; font-size:15px; padding:10px 14px; }
+.lo-boton.lo-chico{ min-height:44px; }
+.lo-nav{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.lo-nav .lo-boton{ margin:0; }
+.lo-chip{ min-width:64px; font-size:15px; padding:8px 12px; }
+.lo-chips-op{ display:flex; flex-wrap:wrap; gap:8px; margin:6px 0; }
+.lo-chip-op{ border:2px solid var(--lo-line); background:var(--lo-bg); color:var(--lo-ink); border-radius:12px; padding:8px 14px; font:inherit; font-size:15px; text-align:left; }
+.lo-chip-op.lo-on{ background:var(--lo-brand); border-color:var(--lo-brand); color:#fff; font-weight:700; }
+.lo-brm-B.lo-on{ background:#2e8b57; border-color:#2e8b57; } .lo-brm-R.lo-on{ background:#d4a017; border-color:#d4a017; color:#1c2521; } .lo-brm-M.lo-on{ background:#b3432e; border-color:#b3432e; }
+.lo-trab-no.lo-on{ background:#b3432e; border-color:#b3432e; }
+.lo-franja{ border-top:1px solid var(--lo-line); padding:6px 0; }
+.lo-franja-tit{ font-weight:700; margin-bottom:2px; }
+.lo-ayuda-dictado{ display:block; font-size:12px; color:var(--lo-dim); margin-top:2px; }
+.lo-frases{ margin-bottom:6px; }
+.lo-frase{ font-size:14px; padding:6px 12px; }
+.lo-rubro-fila{ display:flex; gap:8px; align-items:center; margin:6px 0; }
+.lo-rubro-fila .lo-chip-op{ flex:1; } .lo-rubro-avance{ width:110px; }
+
+/* ---- Equipo y personal del dia ---- */
+.lo-uso{ border-top:1px solid var(--lo-line); padding:8px 0; display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:end; }
+.lo-uso-marca{ grid-column:1 / -1; display:flex; align-items:center; gap:10px; font-weight:600; min-height:48px; padding:6px 12px; border:2px solid var(--lo-line); border-radius:12px; background:var(--lo-bg); }
+.lo-uso-marca.lo-on{ background:var(--lo-brand); border-color:var(--lo-brand); color:#fff; }
+.lo-uso-marca input{ width:28px; height:28px; flex:none; accent-color:#fff; }
+.lo-mini{ display:block; font-size:12px; color:var(--lo-dim); }
+.lo-step{ display:flex; align-items:center; gap:4px; }
+.lo-step-b{ width:44px; border:2px solid var(--lo-line); background:var(--lo-bg); color:var(--lo-ink); border-radius:10px; font-size:22px; font-weight:700; padding:0; }
+.lo-step-in{ text-align:center; min-width:0; width:100%; min-height:44px; }
+.lo-uso-nota{ grid-column:1 / -1; }
+.lo-uso-botones{ grid-column:1 / -1; }
+.lo-uso-accion{ grid-column:1 / -1; }
+.lo-uso-nuevo{ grid-template-columns:1fr; }
+.lo-uso-panel > summary, .lo-rubros-panel > summary, .lo-prorroga > summary, .lo-datos > summary{ cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
+.lo-estado{ position:sticky; top:0; z-index:5; background:var(--lo-bg); padding:6px 8px; border-radius:8px; font-weight:600; }
+.lo-estado.lo-bien{ color:#2e6b4a; } .lo-estado.lo-ocupado{ color:#8a6d00; } .lo-estado.lo-malo{ color:#fff; background:#b3432e; }
+.lo-pr-salida table{ font-size:13px; }
 
 /* ---- Impresion: solo se ve el libro armado (.lo-print-root) ---- */
 .lo-print-root{ display:none; }
@@ -61,3 +100,6 @@ textarea.lo-entrada{ resize:vertical; }
 .lo-print-root .lo-firma{ flex:1; text-align:center; }
 .lo-print-root .lo-img-firma{ max-height:90px; max-width:100%; }
 .lo-print-root .lo-linea{ border-top:1px solid #000; margin-top:20px; padding-top:3px; font-weight:bold; }
+
+.lo-print-root .lo-uso-tabla{ margin-bottom:4px; }
+.lo-print-root .lo-uso-tabla th{ width:auto; }
